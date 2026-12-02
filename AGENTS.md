@@ -15,7 +15,8 @@ Plugin & Content Manager. Boards across the team depend on it, so a bad change p
 See [`docs/README.md`](docs/README.md), [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md), [`docs/RELEASING.md`](docs/RELEASING.md), generated [`docs/CATALOG.md`](docs/CATALOG.md), and the review SOP (`docs/SOP.md`).
 - `footprints/mecatron-lib.pretty/` — `.kicad_mod`; `symbols/` — `.kicad_sym`; `3dmodels/*.3dshapes/` — STEP.
 - `generateLib.py` — builds the PCM zip + `pcm/*.json` (outputs gitignored). `.github/workflows/release.yml` — manual release.
-- `scripts/validate_library.py`, `scripts/generate_catalog.py` — your main checks.
+- `scripts/validate_library.py`, `scripts/generate_catalog.py`, `scripts/validate_parts_db.py` — your main checks.
+- `parts-db/parts.csv` — frequently used parts DB (rules in `parts-db/README.md`: THT needs sourcing, SMD needs LCSC and >= 0603, prefer JLCPCB Basic).
 
 ## Tooling
 - **KiCad 10** `kicad-cli` — Windows: `C:\Program Files\KiCad\10.0\bin\kicad-cli.exe`. Handy: `fp export svg`, `sym export svg`, `fp upgrade`, `sym upgrade`.

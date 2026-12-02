@@ -84,3 +84,10 @@ Rules given verbatim in intent:
 Mecatron-PCB-Resources (user asked to delete):
 - Inspected read-only first: 0 open issues, 0 forks, 3 branches (main, esp32-s3-c3-footprint, scott-24mar), 2 merged PRs, 7 MB. It is the predecessor of this library (`scottcjx-kicad-lib`). Files absent by name from this repo are almost all pre-rename copies (AMASS_* -> CONN_*, JST/TS-1088/G8PM renames); not renamed-equivalents verified: Amass_MR30PB-FB/M.step (exist here as Conn_MR30PB-*.step, currently unreferenced), IP5306/TPS54560 STEP+footprints (live in custom-components here), `scottcjx-common-parts.kicad_sym` / `scottcjx-kicad-lib.kicad_sym` (symbol content not diffed against mecatron-common1/2).
 - NOT deleted: the gh token has scopes gist, read:org, repo, workflow — no `delete_repo`, and the session cannot run the interactive auth flow. No workaround attempted.
+
+## 2026-12-02 — Parts database (branch feat/parts-db, local, not pushed)
+- User choices: CSV in this repo; fields = LCSC+basic/extended, THT sourcing, datasheet+package size; seed by mining org BOMs (user explicitly approved reading the private repos' BOMs; earlier "ignore the repos" referred to layout survey).
+- Read-only: fetched 29 BOM CSVs from 18 repos via `gh api` (no clones). 117 distinct LCSC parts; 24 appear in >=2 repos; none smaller than 0603.
+- Created `parts-db/parts.csv` (29 draft rows), `parts-db/README.md`, `scripts/validate_parts_db.py`; AGENTS.md updated. All rows `draft`: 29 warnings (SMD jlc_class unverified; THT sourcing missing), 0 errors.
+- Finding: several BOMs list footprints from `scottcjx-kicad-lib` (the old PCB-Resources library) — relevant to deleting that repo.
+- Not done: Basic/Extended lookup (no verified data source); `.kicad_dbl` KiCad DB-library wiring.
