@@ -23,6 +23,7 @@ See [`docs/README.md`](docs/README.md), [`docs/CONTRIBUTING.md`](docs/CONTRIBUTI
 - `footprints/mecatron-lib.pretty/` — `.kicad_mod`; `symbols/` — `.kicad_sym`; `3dmodels/*.3dshapes/` — STEP.
 - `generateLib.py` — builds the PCM zip + `pcm/*.json` (outputs gitignored). `.github/workflows/release.yml` — manual release.
 - `scripts/validate_library.py`, `scripts/generate_catalog.py`, `scripts/validate_parts_db.py` — your main checks.
+- `plugin/` — KiCad 10 IPC plugin "Mecatron EE tools" (see `plugin/README.md`; tests: `python -I -m unittest discover -s plugin/tests`). Not yet verified inside a live KiCad; not published.
 - `parts-db/parts.csv` — frequently used parts DB (rules in `parts-db/README.md`: THT needs sourcing, SMD needs LCSC and >= 0603, prefer JLCPCB Basic).
 
 ## Tooling

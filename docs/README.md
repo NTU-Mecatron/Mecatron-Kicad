@@ -16,6 +16,7 @@ See [Installation Guide](PCM_INSTALLATION.md) for installing this library via Ki
 - `3dmodels/` -- 3D models associated with footprints
 - `resources/` -- Images and other PCM resources
 - `metadata.json` -- KiCad PCM package metadata
+- `plugin/` -- Mecatron EE tools KiCad plugin source
 - `scripts/` -- library validation and catalog generation
 - `pcm/` -- PCM repository metadata
 - `dist/` -- Generated release packages

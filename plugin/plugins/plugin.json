@@ -1,0 +1,18 @@
+{
+  "identifier": "com.mecatron.ee-tools",
+  "name": "Mecatron EE tools",
+  "description": "Parts database, Mecatron rule checks, review package generator and footprint/symbol wizard.",
+  "runtime": { "type": "python", "min_version": "3.9" },
+  "actions": [
+    {
+      "identifier": "open-tools",
+      "name": "Mecatron EE tools",
+      "description": "Open the Mecatron EE tools window.",
+      "show-button": true,
+      "scopes": ["pcb"],
+      "entrypoint": "mecatron_launcher.py",
+      "icons-light": ["icons/mecatron-24.png"],
+      "icons-dark": ["icons/mecatron-24.png"]
+    }
+  ]
+}

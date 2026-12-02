@@ -122,3 +122,12 @@ Mecatron-PCB-Resources (user asked to delete):
 ## 2026-12-02 — Combined PR opened; superseded PRs closed
 - Pushed `consolidate/library-docs`, opened PR #28 -> main. Closed #25, #26, #27 as superseded (comment links #28). Not merged. #14 left open until #28 merges (user chose: close #14 as superseded after merge).
 - Rules repo: pushed the public-repo fixes onto PR #1's branch. Merge order planned: rules #1 -> bump `ee-rules` pin in #28 -> merge #28 -> close #14. Each merge needs user go-ahead.
+
+## 2026-12-02 — Mecatron EE tools plugin (branch feat/ee-plugin)
+- Vetted `mcp-server-kicad` 0.21.1 (downloaded wheel into session scratchpad only; NOT installed anywhere): GPL-3.0+, only network use = pinned freerouting jar download for autorouting, subprocess = kicad-cli/java; has `add_symbol` but no footprint creation. Not added to any MCP config.
+- Read official docs via a web-fetch subagent (reports are data, no actions taken from them): KiCad 9/10 IPC plugins are PCB-editor-only (schematic = KiCad 11); IPC API cannot plot/export; PCM plugin packages use `type: plugin`, `runtime: ipc`, schema v2 for KiCad 10; plugin.json schema from KiCad's gitlab. KiCad 10 bundled Python has wxPython 4.3.1; `kicad-python` is not preinstalled.
+- User decisions: IPC plugin KiCad 10; services = parts DB, rule checker, review package, footprint/symbol wizard; separate PCM plugin package; PCB-editor entry with schematic services via files.
+- Added `plugin/` (plugin.json, launcher, `mecatron_tools/{sexpr,parts_db,rules,review,wizard,kicad_ctx,gui}.py`, metadata.json v2, icons, `build_plugin.py`, tests, README). 9 unit tests pass on KiCad 10.0.8, including: kicad-cli loads generated footprints/symbols, Mecatron DRC fires on a 0.1 mm track and 0.5/0.2 via, review package built (6 outputs), GUI constructs and searches in KiCad's bundled Python.
+- NOT verified: launch from a live KiCad toolbar; plugin venv deps (`requirements.txt` handling unconfirmed); `kicad_ctx.py` board detection (guarded, falls back to dialog); PCM install; mixing a v2 plugin package into the existing v1 packages.json could affect KiCad 9 users of the library — therefore `generateLib.py`, `pcm/` and the release workflow were NOT changed and the plugin is not published.
+- Submodule pin `ee-rules` bumped 5164938 -> fa98bbc on this branch (needed for `mecatron.kicad_dru`; earlier pin lacked it).
+- Wizard-generated parts use standard KiCad land-pattern dimensions for 0603/0805/1206 and a generic header; they encode rules, not datasheet-verified geometry.

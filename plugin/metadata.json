@@ -1,0 +1,29 @@
+{
+    "$schema": "https://go.kicad.org/pcm/schemas/v2",
+    "name": "Mecatron EE tools",
+    "description": "Parts database, Mecatron rule checks, review package generator and footprint/symbol wizard.",
+    "description_full": "KiCad IPC plugin for Mecatron EE projects. Opens a window from the PCB editor with: a searchable parts database (LCSC/JLCPCB and THT sourcing), Mecatron rule checks (layout, library use, 0603 minimum, 1 mm edge grid, silkscreen, track/via minimums), a review-package generator (schematic PDF, PCB PDF, renders, BOM via kicad-cli) and a wizard that creates rule-conformant footprints and symbols. Requires KiCad 10 and kicad-cli.",
+    "identifier": "com.mecatron.ee-tools",
+    "type": "plugin",
+    "author": {
+        "name": "mecatron",
+        "contact": { "web": "https://github.com/NTU-Mecatron/Mecatron-Kicad" }
+    },
+    "maintainer": {
+        "name": "mecatron",
+        "contact": { "web": "https://github.com/NTU-Mecatron/Mecatron-Kicad" }
+    },
+    "license": "CERN-OHL-S-2.0",
+    "resources": {
+        "homepage": "https://github.com/NTU-Mecatron/Mecatron-Kicad",
+        "issue-tracker": "https://github.com/NTU-Mecatron/Mecatron-Kicad/issues"
+    },
+    "versions": [
+        {
+            "version": "0.1.0",
+            "status": "testing",
+            "kicad_version": "10.0",
+            "runtime": "ipc"
+        }
+    ]
+}
