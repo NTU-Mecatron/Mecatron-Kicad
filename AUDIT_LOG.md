@@ -148,3 +148,11 @@ Mecatron-PCB-Resources (user asked to delete):
 ## 2026-12-02 — Docs rewritten in STE / short style (user-requested, on feat/ee-plugin)
 - Style: ASD-STE100 + i-have-adhd rules. Rewrote AGENTS.md, docs/README.md, docs/CONTRIBUTING.md, docs/RELEASING.md, parts-db/README.md, plugin/README.md and the 3 `.claude/skills`. Fixed stale facts on the way: rules repo is public (not private); parts-db PR reference removed.
 - Not rewritten: AUDIT_LOG.md, docs/CHANGELOG.md (history), docs/CATALOG.md (generated), docs/PCM_INSTALLATION.md (from #14), CLAUDE.md (one line).
+
+## 2026-12-02 — Installed mcp-server-kicad and verified load/render (user-requested)
+- Installed `mcp-server-kicad==0.21.1` (+ `mcp` 2.3.0, pydantic, httpx2) in a new venv `C:\Users\Scott\.claude\mcp-servers\kicad-venv` (vetted earlier; GPL-3.0+). Registered with `claude mcp add --scope user kicad -- <venv>\Scripts\mcp-server-kicad.exe` (modifies `C:\Users\Scott\.claude.json`). `claude mcp list`: Connected. Visible as MCP tools only after a Claude Code restart.
+- Verification, driven over stdio MCP from a Python client (not through this session's tool list), with KiCad 10 on PATH; read-only tools only (no `add_symbol`, no `upgrade_*`); output SVGs to the session scratchpad:
+  - footprints: 42 of 42 `get_footprint_info` + `export_footprint_svg` OK, 0 errors, 42 SVGs.
+  - symbols: 32 of 32 `get_symbol_info` OK (19 + 13), both libraries `list_lib_symbols` and `export_symbol_svg` OK, 32 SVGs.
+- Scope of this check: parses and renders only. NOT verified: dimensions vs datasheets, pin functions, 3D models, rule conformance (silkscreen/pin 1/`+`), JLCPCB data. An earlier run crashed on a print-encoding error in my script (U+03A9) after the footprint step; fixed and symbols rerun.
+- Uninstall: `claude mcp remove kicad --scope user`; delete the venv folder.
