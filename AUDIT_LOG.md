@@ -1,0 +1,55 @@
+# Audit Log — Mecatron-Kicad library maintenance
+
+Append-only. One entry per action taken by the maintainer agent (Claude). Newest at the bottom.
+
+## 2026-12-02 — Session start: read-only survey
+Actions (all read-only; no files in tracked content modified):
+- `git fetch --all --prune`; reviewed branches, tags, `gh pr list`.
+- Read `.github/workflows/release.yml`, `generateLib.py`, `metadata.json`, `docs/*`, SOP from `documentation-sop`.
+- Checked toolchain: KiCad 7.0 and 8.0 installed (`kicad-cli` present); python 3.11, node, gh present.
+
+Findings:
+1. Branches: `main` (d699c1f); `origin/documentation-sop` (PR #14, OPEN, 1 commit: PCM install guide + SOP, review required); `origin/fix_fuse` (PR #23, OPEN, 1 commit rewriting FUSE-MIDI-STANDOFF_BUTR_0850_NO_HOLE.kicad_mod, review required, empty PR body).
+2. Release tags v1.1.0–v1.1.5 are bot commits ("Release vX") that live OFF main (workflow commits metadata.json bump on a detached checkout and pushes only the tag). Consequence: `main:metadata.json` still says version 1.0.6 while the latest release is v1.1.5.
+3. `docs/CHANGELOG.md` is an unfilled template (no entries for v1.0.x–v1.1.x).
+4. `docs/README.md` contains a "To Do" (add 3D models to footprints missing them; un-embed midi-fuse standoff 3D model). `test.txt` is an empty stray file on main.
+5. Footprint file-format versions are MIXED: 36 × 20241229 (KiCad 9), 2 × 20240108 (KiCad 8), 4 × 20260206 (KiCad 10). Symbols 20241209 (KiCad 9). Installed KiCad 7/8 cannot open the newest ones. (Initial note claiming all were 20260206 was wrong — corrected.)
+6. Library: 42 footprints, 32 symbols (19 + 13; an earlier count of 55 wrongly included sub-units), 32 3D-model files in 6 dirs.
+
+Open questions asked of the user: see conversation (scope, log location, tooling, PR handling).
+
+## 2026-12-02 — New requirement from user
+- Create (a) documentation for the library and (b) documentation for AI agents so future maintainers can use AI from the start. Awaiting answers on scope/location before writing (nothing written yet).
+- Created this file (AUDIT_LOG.md, untracked, repo root) and two memory notes outside the repo.
+
+## 2026-12-02 — User decisions
+- Delivery: new branch `docs/maintainer-docs` + PR to main; AUDIT_LOG.md is committed.
+- Docs scope: component catalog, contributing guide, release process, CHANGELOG backfill (v1.0.x–v1.1.5).
+- Agent docs: AGENTS.md (+ CLAUDE.md pointer) and `.claude/` skills + MCP config.
+- Tooling: install newer KiCad for validation/rendering.
+- PRs #14, #23: review only, report back; no merge, no GitHub comments.
+
+## 2026-12-02 — Tooling installed
+- `winget install KiCad.KiCad` -> KiCad 10.0.8 at `C:\Program Files\KiCad.0` (UAC accepted by user's machine). Reason: user approved; needed to load/render format-20260206 files.
+- Verified: kicad-cli 10.0.8 loads all 42 footprints (SVG export) and all 32 symbols. `fp upgrade` run on a scratch COPY only (repo untouched) — it rewrites all files to 20260206, so NOT applied.
+
+## 2026-12-02 — PR review (read-only; nothing posted to GitHub)
+- PR #23 `fix_fuse` (jerryrzhang): one file, FUSE-MIDI-STANDOFF_BUTR_0850_NO_HOLE.kicad_mod. Removes the outer silkscreen box lines at x=±20 and regenerates all UUIDs. No pad/model changes seen in the diff. Empty PR body. Mergeable, review required. NB: the `main..branch` two-dot diff looks huge only because the branch forked before later merges; three-dot diff is the true change. Footprint still has 4 pads all numbered "1" per standoff group (pre-existing).
+- PR #14 `documentation-sop`: adds docs/PCM_INSTALLATION.md, docs/SOP.md (marked WIP, typo "devleop"), component-directory/README.md; deletes placeholder docs/HDK, docs/SDK, docs/datasheets index files; REMOVES the README "To Do" list; touches test.txt. Mergeable, review required. My docs branch is based on main and will conflict on docs/README.md with it — merge order needs deciding.
+
+## 2026-12-02 — Library validation findings (scripts/validate_library.py)
+ERRORS (broken 3D links, not fixed — awaiting user decision):
+- CONN_JST_XH_B3B-XH-AM_1x03_P2.50mm_Vertical -> `JST.3dshapes/JST_XH_B3B-XH-A_...step` (repo file is `Conn.3dshapes/Conn_JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step`).
+- RELAY-G8PM1AW7RDC12 -> `Relay.3dshapes/Relay-G8PM1AW7RDC12.step` (repo file is `Relay.3dshapes/G8PM-1AW7R_DC12.step`).
+WARNINGS: ESP32-C3-MINI-1 and Teensy40 point at absolute paths on someone's laptop (`/Users/s/Downloads/...`); 8 stock-KiCad models use `${KICAD8_3DMODEL_DIR}`/`${KICAD9_3DMODEL_DIR}` which will not resolve in other KiCad majors; PCM-model variable is mixed (`KICAD9_3RD_PARTY` ×27, `KICAD10_3RD_PARTY` ×2); orphan model files (MR30PB-FB/M, ATO/MiniBlade/NanoLite fuses, JST B3B); many footprints lack descriptions; Lipo_Charge has no 3D model (logo is fine).
+
+## 2026-12-02 — Files created on branch docs/maintainer-docs (not yet committed)
+- `scripts/generate_catalog.py`, `scripts/validate_library.py` (stdlib-only; run with `python -I`).
+- `docs/CATALOG.md` (generated), `docs/CONTRIBUTING.md`, `docs/RELEASING.md`, `docs/CHANGELOG.md` (backfilled v1.0.1–v1.1.5 from git/PRs; v1.0.3 tag never existed).
+- `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` (read-only allowlist; denies force-push, push to main, PR merge, release create), `.claude/skills/{validate-library,add-part,cut-release}`.
+- `docs/README.md`: added Documentation section + scripts entry.
+- NOT done, by design: no MCP server installed — no vetted KiCad MCP exists in this environment; asked user. No library (footprint/symbol/model) files modified.
+- Also noted: `~*.lck` KiCad lock files are tracked in custom-components/ (2 files).
+
+## 2026-12-02 — Commit, push, PR (authorised: "New branch + PR")
+- Committed all of the above on `docs/maintainer-docs`, pushed to origin, opened PR to `main`. No merge performed.

@@ -16,8 +16,14 @@ See [Installation Guide](PCM_INSTALLATION.md) for installing this library via Ki
 - `3dmodels/` -- 3D models associated with footprints
 - `resources/` -- Images and other PCM resources
 - `metadata.json` -- KiCad PCM package metadata
+- `scripts/` -- library validation and catalog generation
 - `pcm/` -- PCM repository metadata
 - `dist/` -- Generated release packages
+
+## Documentation
+- [Component catalog](CATALOG.md) (generated)
+- [Contributing](CONTRIBUTING.md) · [Releasing](RELEASING.md) · [Changelog](CHANGELOG.md)
+- AI agents / future maintainers: see [`AGENTS.md`](../AGENTS.md) and the [audit log](../AUDIT_LOG.md)
 
 ## License
 

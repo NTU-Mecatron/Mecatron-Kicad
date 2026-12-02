@@ -3,12 +3,49 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-
-## [Planned]
-- 
+> Entries for v1.0.1–v1.1.5 were backfilled on 2026-12-02 from git history and merged PRs. Release tags are
+> created by CI on side commits (see [RELEASING.md](RELEASING.md)), so a tag's contents are
+> "its base commit on `main` + a `metadata.json` bump". Tags v1.0.3 never existed.
 
 ## [Unreleased]
-- 
+- Docs: library docs, contributing/release guides, generated component catalog, AGENTS.md, validation script.
+- Open PRs not yet merged: #23 (fix BUTR_0850 fuse silkscreen), #14 (PCM install guide + SOP).
 
-## [v0.1.x] - 2025-xx-xx
--
+## [v1.1.5] - 2026-10-19
+- Docs: README update (PR #24). No library content change.
+
+## [v1.1.4] - 2026-10-19
+- Docs: README update.
+
+## [v1.1.3] - 2026-10-06
+- Added `R_2512_6332Metric` footprint (PR #21).
+
+## [v1.1.2] - 2026-10-06
+- Added `3S_Holder` footprint and 3D model (PR #22).
+
+## [v1.1.1] - 2026-10-06
+- BUTR_0850 fuse footprint fixes: rectangles replaced by pads (PR #20).
+
+## [v1.1.0] - 2026-10-06
+- Footprint fixes (PR #18): XT90PW line width 0.15, full exposed copper under standoffs, removed the BUTR_0850 variant with holes, new BUTR_0850 3D model.
+- XT90 silkscreen fix, overlapping silkscreen removed (PR #17).
+- `4S_Holder`: pin labels match `Conn_02x04_Odd_Even`, exposed pads removed, 3D link fixed (PR #16).
+
+## [v1.0.13] - 2026-10-04
+- Added BUTR-0850 fuse standoff footprint + 3D models, `4S_Holder` symbol and footprint.
+- Fixed XT90 horizontal female name; added model links for XT30 vertical (PR #13).
+
+## [v1.0.12] - 2026-09-23
+- Added Mecatron logo footprint (PR #12).
+
+## [v1.0.11] - 2026-09-21
+- Added LM74502 3D model (PR #11); fuse option with no holes (PR #9).
+
+## [v1.0.10] - 2026-09-21
+- Updated XT90 footprint source (PR #8).
+
+## [v1.0.7 – v1.0.9] - 2026-09-20
+- Connector naming updated, XT90 added, old footprints removed (PR #7). Build script creates `pcm/` and `dist/` (PR #5).
+
+## [v1.0.1 – v1.0.6] - 2026-09-15 … 2026-09-18
+- Initial PCM packaging: metadata.json, `generateLib.py`, GitHub Pages hosting, release workflow, library rename, footprint/3D-model linking and naming, SN74LVC1G17 buffer IC footprint, logo.
