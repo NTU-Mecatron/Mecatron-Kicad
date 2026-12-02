@@ -21,6 +21,7 @@ See [Installation Guide](PCM_INSTALLATION.md) for installing this library via Ki
 - `dist/` -- Generated release packages
 
 ## Documentation
+- Org-wide EE rules: [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules) (supersedes the SOP once adopted)
 - [Component catalog](CATALOG.md) (generated)
 - [Contributing](CONTRIBUTING.md) · [Releasing](RELEASING.md) · [Changelog](CHANGELOG.md)
 - AI agents / future maintainers: see [`AGENTS.md`](../AGENTS.md) and the [audit log](../AUDIT_LOG.md)

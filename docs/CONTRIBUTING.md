@@ -25,9 +25,11 @@ Follows the review rules in the SOP (branch → PR → review; no direct pushes 
    `${KICAD9_3RD_PARTY}/3dmodels/mecatron-kicad-lib/<Group>.3dshapes/<file>` (the form used by 27 of the current footprints).
    Do **not** use absolute paths (`/Users/...`) or `${KICAD8_3DMODEL_DIR}`-style stock paths for Mecatron parts.
 6. Pad numbering must match the symbol's pin numbers.
+6a. Follow the org PCB aesthetics ([Mecatron-EE-Rules `rules/04-pcb.md`](https://github.com/NTU-Mecatron/Mecatron-EE-Rules)): silkscreen text >= 1 mm height and >= 0.1 mm stroke; reference designator hidden on silkscreen; pin 1 marked unless the part is a connector; connectors mark `+` at the positive pin(s).
+6b. SMD parts: smallest size 0603; add the part to `parts-db/` (LCSC number, Basic preferred). THT parts: add supplier and link.
 7. Run `python -I scripts/validate_library.py` and `python -I scripts/generate_catalog.py`; commit both the part and the regenerated catalog.
 8. Add a line to `docs/CHANGELOG.md` under `[Unreleased]`.
-9. Open a PR; include a screenshot of the footprint and the 3D view.
+9. Open a PR on a branch (never `main`). Include everything a reviewer needs without opening KiCad: an SVG/PNG render of the footprint (`kicad-cli fp export svg`), the 3D view, and the validator output.
 
 ## Adding a symbol
 Add it to `symbols/mecatron-common1.kicad_sym` or `…common2.kicad_sym`, set `Footprint` to `mecatron-lib:<footprint name>`, fill in `Description`, then run the same two scripts.

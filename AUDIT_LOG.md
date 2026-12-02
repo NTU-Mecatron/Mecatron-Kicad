@@ -84,3 +84,8 @@ Rules given verbatim in intent:
 Mecatron-PCB-Resources (user asked to delete):
 - Inspected read-only first: 0 open issues, 0 forks, 3 branches (main, esp32-s3-c3-footprint, scott-24mar), 2 merged PRs, 7 MB. It is the predecessor of this library (`scottcjx-kicad-lib`). Files absent by name from this repo are almost all pre-rename copies (AMASS_* -> CONN_*, JST/TS-1088/G8PM renames); not renamed-equivalents verified: Amass_MR30PB-FB/M.step (exist here as Conn_MR30PB-*.step, currently unreferenced), IP5306/TPS54560 STEP+footprints (live in custom-components here), `scottcjx-common-parts.kicad_sym` / `scottcjx-kicad-lib.kicad_sym` (symbol content not diffed against mecatron-common1/2).
 - NOT deleted: the gh token has scopes gist, read:org, repo, workflow — no `delete_repo`, and the session cannot run the interactive auth flow. No workaround attempted.
+
+## 2026-12-02 — Aligned Mecatron-Kicad docs with org PCB/component rules (user-approved)
+- `AGENTS.md`: added "Org rules" section (component selection, footprint-relevant PCB aesthetics, review-package requirement) and a warning that existing footprints are NOT audited against the PCB rules.
+- `docs/CONTRIBUTING.md`: footprint checklist items 6a/6b, PR step 9 now requires renders (no KiCad needed to review); `docs/README.md`: link to Mecatron-EE-Rules.
+- No footprint/symbol files changed. Open decision: audit existing 42 footprints against silkscreen/pin-1/`+` rules?
