@@ -1,30 +1,33 @@
 # Releasing
 
-Releases are cut by the **Release KiCad PCM** GitHub Action (`.github/workflows/release.yml`), run manually
-(*Actions → Release KiCad PCM → Run workflow*, input `X.Y.Z` with no leading `v`).
+The GitHub Action **Release KiCad PCM** (`.github/workflows/release.yml`) makes releases. A person starts it by hand.
+
+## Start a release
+1. Open GitHub: Actions, then Release KiCad PCM, then Run workflow.
+2. Enter the version as `X.Y.Z`. Do not add `v`.
 
 ## What the workflow does
-1. Validates the version and that tag `vX.Y.Z` does not exist.
-2. Writes the version into `metadata.json`, runs `generateLib.py` (zips `footprints/ symbols/ 3dmodels/ resources/ metadata.json`, writes `pcm/packages.json` + `pcm/repository.json`).
-3. Commits `metadata.json`, tags `vX.Y.Z`, and **pushes only the tag**.
-4. Creates a GitHub Release with the zip, and publishes `pcm/` + `dist/` to GitHub Pages
-   (`https://ntu-mecatron.github.io/Mecatron-Kicad/pcm/repository.json`).
+1. It checks the version and checks that tag `vX.Y.Z` does not exist.
+2. It writes the version into `metadata.json`.
+3. It runs `generateLib.py`. The script zips `footprints/`, `symbols/`, `3dmodels/`, `resources/` and `metadata.json`. It writes `pcm/packages.json` and `pcm/repository.json`.
+4. It commits `metadata.json`, makes tag `vX.Y.Z` and pushes the tag only.
+5. It makes a GitHub Release with the zip.
+6. It publishes `pcm/` and `dist/` to GitHub Pages: `https://ntu-mecatron.github.io/Mecatron-Kicad/pcm/repository.json`.
 
-## Known quirk: `metadata.json` on `main` is stale
-Step 3 pushes the tag but not the commit to `main`, so `main:metadata.json` shows an old version
-(1.0.6 when v1.1.5 was current). The release commit exists only behind the tag. This is harmless for users
-but confusing for maintainers. Decision pending — see the audit log.
+## Known problem: old version on `main`
+Step 4 pushes the tag but not the commit. So `main:metadata.json` shows an old version. At the time of writing it showed 1.0.6 while the latest release was v1.1.5. The release commit exists only behind the tag. Users are not affected. The maintainers have not decided on a fix.
 
-## Pre-release checklist
-- [ ] All intended PRs merged to `main`; CI green.
-- [ ] `python -I scripts/validate_library.py` — no ERRORs (WARNINGs reviewed).
-- [ ] `python -I scripts/generate_catalog.py` re-run and committed.
-- [ ] `docs/CHANGELOG.md`: move `[Unreleased]` entries under the new version heading.
-- [ ] Version bump follows SemVer: new part = minor, fix to existing part = patch, renaming/removing a part (breaks existing boards) = major.
-- [ ] Add an entry to `AUDIT_LOG.md`.
+## Checklist before you release
+1. Merge all PRs for this release into `main`. Make sure CI passes.
+2. Run `python -I scripts/validate_library.py`. There must be no ERROR lines. Read the WARN lines.
+3. Run `python -I scripts/generate_catalog.py`. Commit the result.
+4. In `docs/CHANGELOG.md`, move the `[Unreleased]` entries under the new version.
+5. Choose the version number (SemVer):
+   - New part: minor version.
+   - Fix to an existing part: patch version.
+   - Rename or removal of a part: major version. It breaks existing boards.
+6. Add an entry to `AUDIT_LOG.md`.
 
-## Local test build
-```
-python generateLib.py     # outputs dist/*.zip and pcm/*.json (both gitignored)
-```
-Uncomment the `localhost` URLs in `generateLib.py` to test against `python -m http.server` — and restore them before committing.
+## Test build on your machine
+1. Run `python generateLib.py`. It writes `dist/*.zip` and `pcm/*.json`. Git ignores both.
+2. To test against a local server, change the `localhost` URLs in `generateLib.py`. Run `python -m http.server`. Change the URLs back before you commit.

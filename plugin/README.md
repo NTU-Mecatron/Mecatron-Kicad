@@ -1,27 +1,61 @@
-# Mecatron EE tools (KiCad IPC plugin)
+# Mecatron EE tools (KiCad plugin)
 
-Opens one window from the **PCB editor** toolbar with four services. Requires **KiCad 10** (IPC API) and `kicad-cli`.
+This plugin opens one window from the PCB editor toolbar. It needs KiCad 10 and `kicad-cli`.
 
-| Tab | What it does |
+## Tabs
+| Tab | Function |
 |---|---|
-| Parts | Search `parts-db/parts.csv` (LCSC/JLCPCB, THT sourcing, gaps per the component rules). |
-| Rule check | Layout (`HDK/<Name>-vX`), retired `scottcjx-*` libraries, BOM packages < 0603, review package present, PCB edges on 1 mm grid, silkscreen text ≥ 1 mm, references hidden, and min track 0.2 mm / via 0.6/0.3 mm via `kicad-cli pcb drc` with the Mecatron design rules. |
-| Review package | Writes `review/schematic-*.pdf`, `pcb-*.pdf`, `render-{top,bottom,iso}.png`, `bom-*.csv` with `kicad-cli`. |
-| New part | Creates a rule-conformant footprint (SMD passive ≥ 0603, pin header with pin-1 mark or connector `+`) or a rectangle IC symbol in a Mecatron-Kicad checkout. Refuses sizes below 0603 and refuses to overwrite. **Always verify against the datasheet.** |
+| Parts | Search `parts-db/parts.csv`. Shows LCSC, JLCPCB class, sourcing and gaps. |
+| Rule check | Checks the project against the Mecatron rules. See the list below. |
+| Review package | Writes `review/schematic-*.pdf`, `pcb-*.pdf`, `render-{top,bottom,iso}.png` and `bom-*.csv` with `kicad-cli`. |
+| New part | Makes a footprint or a symbol in a Mecatron-Kicad checkout. |
 
-## Limits (read before relying on it)
-- KiCad 9/10 only host IPC plugins in the **PCB editor**; schematic support arrives in KiCad 11. Schematic services work on files (checks, PDF, BOM). The plugin cannot place symbols in an open schematic.
-- The IPC API cannot plot/export, so review output uses `kicad-cli`. Layer list and BOM columns are *proposed defaults* (see Mecatron-EE-Rules).
-- Not checked by the tool: library-use intent, schematic aesthetics, PCB aesthetics beyond grid/silk text, THT sourcing in project BOMs.
+Rule checks:
+- Project folder `HDK/<Name>-vX`.
+- Retired `scottcjx-*` libraries.
+- BOM packages smaller than 0603.
+- Review package present.
+- PCB edges on the 1 mm grid.
+- Silkscreen text 1 mm high or more.
+- Reference designators hidden on silkscreen.
+- Minimum track 0.2 mm and minimum via 0.6 mm / 0.3 mm. These use `kicad-cli pcb drc` with `mecatron.kicad_dru`.
 
-## Verified vs. not verified
-Verified (this repo's tests, KiCad 10.0.8, Windows): all logic modules; generated footprints/symbols load in KiCad; DRC rules fire; review package builds; the wx GUI constructs and searches in KiCad's bundled Python.
-**Not verified in a live KiCad session:** that KiCad launches the action from the toolbar; that the plugin environment installs `kicad-python` from `requirements.txt` and provides wxPython; the board-detection code in `kicad_ctx.py` (falls back to a file dialog); installing through PCM (plugin.json placement inside the package; mixing a v2 package into the existing v1 `packages.json`). The zip is **not** published or added to `pcm/`.
+New part:
+- SMD passive: 0603, 0805 or 1206. The plugin refuses sizes below 0603.
+- Pin header: marks pin 1, or marks `+` for a connector.
+- IC symbol: a rectangle with the pins that you list.
+- The plugin never overwrites a file.
+- **Check each new part against the datasheet.**
 
-## Develop / test
+## Limits
+1. KiCad 10 runs plugins in the PCB editor only. KiCad 11 adds the schematic editor. Schematic services work on files. The plugin cannot place symbols in an open schematic.
+2. The KiCad IPC API cannot plot or export. The review package uses `kicad-cli`. The layer list and BOM columns are proposed defaults.
+3. The plugin does not check these items: library-use intent, schematic style, PCB style (except grid and silkscreen text), THT sourcing in project BOMs.
+
+## Test status
+Tested (KiCad 10.0.8, Windows):
+- All logic modules (9 unit tests).
+- KiCad loads the generated footprints and symbols.
+- The DRC rules flag a bad track and a bad via.
+- The review package builds.
+- The window opens and searches in the Python that KiCad includes.
+
+**Not tested in a live KiCad:**
+- Start from the toolbar.
+- Install of `kicad-python` from `requirements.txt`.
+- Detection of the open board (`kicad_ctx.py`). If it fails, the plugin asks for the file.
+- Install through PCM.
+
+Nobody published the zip. `pcm/` and `generateLib.py` are unchanged.
+
+## Develop and test
 ```
-python -I -m unittest discover -s plugin/tests -v        # from repo root
-"C:\Program Files\KiCad\10.0\bin\python.exe" plugin/plugins/mecatron_launcher.py [path\to\board.kicad_pcb]   # run the GUI standalone
-python -I plugin/build_plugin.py                          # builds dist/mecatron-ee-tools-<ver>.zip
+python -I -m unittest discover -s plugin/tests -v
+"C:\Program Files\KiCad\10.0\bin\python.exe" plugin/plugins/mecatron_launcher.py [board.kicad_pcb]
+python -I plugin/build_plugin.py
 ```
-Manual install for testing: copy `plugin/plugins/` to `<Documents>\KiCad\10.0\plugins\com.mecatron.ee-tools\` (plus `data/` from the built zip), restart KiCad.
+
+## Manual install (for tests)
+1. Run `python -I plugin/build_plugin.py`.
+2. Unzip the `plugins/` folder of the zip into `<Documents>\KiCad\10.0\plugins\com.mecatron.ee-tools\`.
+3. Enable the API in KiCad (Preferences, Plugins). Restart KiCad.
