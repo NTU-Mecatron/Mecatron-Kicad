@@ -100,3 +100,12 @@ Mecatron-PCB-Resources (user asked to delete):
 - User made Mecatron-EE-Rules public (verified: `gh repo view` = PUBLIC; anonymous HTTP 200). The public/private submodule caveat above no longer applies; outsiders can fetch `ee-rules/`.
 - Pushed `docs/maintainer-docs` (submodule commit) to PR #25 on user instruction ("it is public now" in answer to the push question).
 - Follow-ups: rules-repo workflow header/README still say "private" and need updating; Actions access setting for reuse across repos should be re-evaluated (public repos' reusable workflows are callable without RULES_TOKEN).
+## 2026-12-02 — Parts database (branch feat/parts-db, local, not pushed)
+- User choices: CSV in this repo; fields = LCSC+basic/extended, THT sourcing, datasheet+package size; seed by mining org BOMs (user explicitly approved reading the private repos' BOMs; earlier "ignore the repos" referred to layout survey).
+- Read-only: fetched 29 BOM CSVs from 18 repos via `gh api` (no clones). 117 distinct LCSC parts; 24 appear in >=2 repos; none smaller than 0603.
+- Created `parts-db/parts.csv` (29 draft rows), `parts-db/README.md`, `scripts/validate_parts_db.py`; AGENTS.md updated. All rows `draft`: 29 warnings (SMD jlc_class unverified; THT sourcing missing), 0 errors.
+- Finding: several BOMs list footprints from `scottcjx-kicad-lib` (the old PCB-Resources library) — relevant to deleting that repo.
+- Not done: Basic/Extended lookup (no verified data source); `.kicad_dbl` KiCad DB-library wiring.
+
+## 2026-12-02 — Parts DB PR (user-approved)
+- Pushed `feat/parts-db`; opened PR #27 with base `docs/maintainer-docs` (stacked on #25). Not merged. Retarget to `main` after #25 merges.
