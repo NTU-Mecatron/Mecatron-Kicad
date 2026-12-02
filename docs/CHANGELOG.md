@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 - Changed (breaking for placed parts): moved the anchor (origin) of 21 footprints to the center of the courtyard (org rule). Pads and 3D models keep their shape; their position relative to the origin changes. Boards that update these footprints see them shift by up to ~10 mm. Script: `scripts/recenter_footprints.py`.
+- Changed: reference designators are now hidden on the silkscreen in 24 footprints (org PCB rule). No pad, outline or 3D change.
 - Docs: PCM install guide, contributing/release guides, generated component catalog, AGENTS.md/CLAUDE.md, `.claude/` skills, audit log.
 - Added `parts-db/` (frequently used parts, rule validator) and `scripts/` (library validator, catalog generator).
 - Added org rules as the `ee-rules/` submodule (Mecatron-EE-Rules).
