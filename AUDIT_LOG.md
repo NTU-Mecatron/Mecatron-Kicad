@@ -210,3 +210,9 @@ Mecatron-PCB-Resources (user asked to delete):
 - Deleted remote: consolidate/library-docs, docs/maintainer-docs, documentation-sop, feat/parts-db, fix/broken-3d-links. Deleted local: backup/docs-maintainer-docs-pre-rebase, tmp/integration, and the local copies of the above plus the merged log branch after push.
 - Tip SHAs at deletion (recoverable with `git branch <name> <sha>` while objects remain, or via GitHub's restore button on the closed PRs):  consolidate/library-docs=ce0bd21 docs/maintainer-docs=2ac8231 documentation-sop=12f5ed7 feat/parts-db=eba8a74 fix/broken-3d-links=424c755 backup/docs-maintainer-docs-pre-rebase=46f975b tmp/integration=2e0c22f
 - Kept: main, fix_fuse (PR #23, not mine).
+
+## 2026-12-02 — Resolved conflicts between my open PRs (user: "resolve the conflicts")
+- State found: PRs #29-#33 all OPEN; only Jerry's #23 and rules PR #2 were merged. Each PR merged cleanly into main alone; pairwise conflicts were only in `AUDIT_LOG.md` and `docs/CHANGELOG.md` (append-only text).
+- Fix: chained the branches so each contains the previous one, resolving by keeping both sides: #29 (log/post-merge) <- #31 (fix/hide-reference-designators) <- #33 (fix/center-anchors) <- #32 (feat/mr-connectors) <- #30 (feat/ee-plugin). Merge in that order and there are no conflicts; each PR's diff shows its predecessors until they merge.
+- Verified on the final branch (#30): library validator 0 errors; 9 plugin tests pass; anchor audit 0 of 46 off-center; no reference visible findings; catalog regenerated (47 footprints, 32 models).
+- Note: 9 connector footprints have no silkscreen `+` mark (4 XT with pads named `+`/`-`, 5 new MR with 3 equal pins) — decision pending.
