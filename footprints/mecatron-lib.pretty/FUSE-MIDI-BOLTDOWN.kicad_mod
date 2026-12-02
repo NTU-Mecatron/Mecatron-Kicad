@@ -503,6 +503,7 @@
 			(checksum "5DCE788DC7D5DA0F990B78253B0285F1")
 		)
 	)
+	(fp_rect (start -20.75 -6.25) (end 20.75 6.25) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "31118ea7-277a-48a8-be1a-a15f60233b78"))
 	(model "kicad-embed://Fuse-MIDI.stp"
 		(offset
 			(xyz 24.5 -6 8.5)

@@ -5,7 +5,7 @@
 	(layer "F.Cu")
 	(descr "5V 2A DC-DC Lipo Charge Discharge Module")
 	(property "Reference" "REF**"
-		(at 0.75 0.25 0)
+		(at 1.21 0.25 0)
 		(unlocked yes)
 		(layer "F.SilkS")
 		(hide yes)
@@ -18,7 +18,7 @@
 		)
 	)
 	(property "Value" "Lipo_Charge"
-		(at -0.25 1.41 0)
+		(at 0.21 1.41 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "1f9c86b7-3082-4c9c-8981-373f9009971a")
@@ -30,7 +30,7 @@
 		)
 	)
 	(property "Datasheet" ""
-		(at -0.25 0.25 0)
+		(at 0.21 0.25 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
@@ -43,7 +43,7 @@
 		)
 	)
 	(property "Description" ""
-		(at -0.25 0.25 0)
+		(at 0.21 0.25 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
@@ -57,8 +57,8 @@
 	)
 	(attr smd)
 	(fp_rect
-		(start -12.5 -8.5)
-		(end 12.5 8.5)
+		(start -12.04 -8.5)
+		(end 12.96 8.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -68,19 +68,8 @@
 		(uuid "a1c7c590-5edf-4f33-b987-a4cf1c660409")
 	)
 	(fp_rect
-		(start -13.25 -9.25)
-		(end 13.25 9.25)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.CrtYd")
-		(uuid "7954cc9d-252e-4b04-a494-1b8ac98ff0de")
-	)
-	(fp_rect
-		(start -12.52 -8.575)
-		(end 12.48 8.425)
+		(start -12.06 -8.575)
+		(end 12.94 8.425)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -90,7 +79,7 @@
 		(uuid "5edb2fcb-cd0b-4ca3-baab-4a28b3d926eb")
 	)
 	(fp_text user "${REFERENCE}"
-		(at -0.25 2.91 0)
+		(at 0.21 2.91 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "8adfb264-4662-4423-9f2e-ae5b219c9087")
@@ -102,7 +91,7 @@
 		)
 	)
 	(pad "1" thru_hole roundrect
-		(at -11.25 -6.29)
+		(at -10.79 -6.29)
 		(size 2.54 1.27)
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
@@ -111,7 +100,7 @@
 		(uuid "5bf9c689-e5d6-4b00-923d-df478adec48a")
 	)
 	(pad "2" thru_hole roundrect
-		(at -11.25 -3.75)
+		(at -10.79 -3.75)
 		(size 2.54 1.27)
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
@@ -120,7 +109,7 @@
 		(uuid "b3ea0cd4-4af3-4a35-befb-f0f283fe6651")
 	)
 	(pad "3" thru_hole roundrect
-		(at -11.25 -1.21)
+		(at -10.79 -1.21)
 		(size 2.54 1.27)
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
@@ -129,7 +118,7 @@
 		(uuid "609c21d7-4187-42f5-b28b-120bac359ad6")
 	)
 	(pad "4" thru_hole roundrect
-		(at -11.25 1.33)
+		(at -10.79 1.33)
 		(size 2.54 1.27)
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
@@ -138,7 +127,7 @@
 		(uuid "0844fdc2-4cab-4ca7-af21-db45e204bb35")
 	)
 	(pad "5" thru_hole roundrect
-		(at -11.25 3.87)
+		(at -10.79 3.87)
 		(size 2.54 1.27)
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
@@ -147,7 +136,7 @@
 		(uuid "b7cac430-5a84-4f2c-9fd8-8bce2473242b")
 	)
 	(pad "6" thru_hole roundrect
-		(at -11.25 6.41)
+		(at -10.79 6.41)
 		(size 2.54 1.27)
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
@@ -156,4 +145,6 @@
 		(uuid "38cfd6a4-09d9-41fa-a1ad-253caeaddf8c")
 	)
 	(embedded_fonts no)
+	(fp_circle (center -13.06 -6.29) (end -12.66 -6.29) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "14e16f5d-cf62-4a34-9027-b1f91d2ee6f6"))
+	(fp_rect (start -13.71 -9.25) (end 13.71 9.25) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "12b6e073-f368-45c4-802c-5bc69935155e"))
 )

@@ -7,12 +7,12 @@ Report only: never edits a file. Stdlib only.
 Checks (rule numbers from 04-pcb.md):
   1  silkscreen text >= 1 mm high, stroke >= 0.1 mm
   2  reference designator hidden on the silkscreen
-  3  pin 1 marked on the silkscreen, EXCEPT connectors and non-polarized passives (R, C, L)
+  3  pin 1 marked on the silkscreen, EXCEPT connectors, non-polarized passives (R, C, L) and fuse holders
   4  polarized capacitors (CP_*): polarity marked on the silkscreen
   5  connectors: silkscreen `+` at the positive pin, or U V W for 3 equal pins (pads u v w)
   15 anchor (origin) at the centre of the courtyard; all pads inside the courtyard
 Pin-1 / polarity / `+` checks are HEURISTIC (presence of a mark, not its place). Check them by eye.
-Parts that fit no class (fuse holders, switches, modules) are checked as normal parts and tagged.
+Parts that fit no other class (switches, modules, relays) are checked as normal parts.
 """
 import argparse
 import re
@@ -108,7 +108,12 @@ def pads(t):
     for n in sexpr.find_all(t, "pad"):
         a, s = at(n), sexpr.child(n, "size")
         if a and s and len(s) >= 3:
-            out.append((n[1], a[0], a[1], num(s[1]), num(s[2]), n))
+            w, h = num(s[1]), num(s[2])
+            ang = sexpr.child(n, "at")
+            rot = (num(ang[3]) if len(ang) > 3 else 0.0) % 180
+            if abs(rot - 90) < 1:      # a pad turned by 90 or 270 degrees swaps its width and height
+                w, h = h, w
+            out.append((n[1], a[0], a[1], w, h, n))
     return out
 
 
@@ -136,7 +141,7 @@ def audit(path):
         if th is not None and th < 0.1 - TOL:
             f.append((1, f"silk text '{label}' has stroke {th:g} mm (< 0.1 mm)"))
     P = pads(t)
-    p1 = next((p for p in P if p[0] in ("1", "u")), None)
+    p1 = next((p for p in P if p[0] in ("1", "u", "1A")), None)      # 1A: dual-row header boards (FK407ZG)
     visible = [(k, n) for k, n in texts if k != "property" and not hidden(n)]
     visible_text = [text_of(k, n).strip() for k, n in visible]
     shapes = [n for kind_ in ("fp_circle", "fp_arc", "fp_poly") for n in sexpr.find_all(t, kind_) if layer(n) == "F.SilkS"]
@@ -153,7 +158,7 @@ def audit(path):
                 if length <= 1.5 and near <= 3.0:
                     ticks.append(n)
     marker = bool(shapes) or any(s in ("1", "•", "*", "+", "-", "o") for s in visible_text) or bool(ticks)
-    plus = "+" in visible_text
+    plus = any("+" in s for s in visible_text)      # `+`, `+ -`, ...
     uvw = {"U", "V", "W"} <= set(visible_text)
     pad_names = [p[0] for p in P]
     if name not in EXEMPT_NAMES:
@@ -168,14 +173,13 @@ def audit(path):
         elif kind == "polarized-cap":
             if not marker:
                 f.append((4, "polarized capacitor: no polarity mark found on the silkscreen"))
-        elif kind == "passive":
-            pass   # exempt from pin 1
+        elif kind in ("passive", "fuse-holder"):
+            pass   # exempt from pin 1 (maintainer decision: fuse holders are exempt)
         else:
             if not P or p1 is None:
                 f.append((3, "no pad numbered 1 (cannot check the pin-1 mark)"))
             elif not marker:
-                tag = " [fuse holder: not named in the rule]" if kind == "fuse-holder" else ""
-                f.append((3, "no pin-1 mark found on the silkscreen" + tag))
+                f.append((3, "no pin-1 mark found on the silkscreen"))
     # rule 15
     cp = courtyard_points(t)
     if cp:
