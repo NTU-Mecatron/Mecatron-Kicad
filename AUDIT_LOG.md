@@ -122,3 +122,11 @@ Mecatron-PCB-Resources (user asked to delete):
 ## 2026-12-02 — Combined PR opened; superseded PRs closed
 - Pushed `consolidate/library-docs`, opened PR #28 -> main. Closed #25, #26, #27 as superseded (comment links #28). Not merged. #14 left open until #28 merges (user chose: close #14 as superseded after merge).
 - Rules repo: pushed the public-repo fixes onto PR #1's branch. Merge order planned: rules #1 -> bump `ee-rules` pin in #28 -> merge #28 -> close #14. Each merge needs user go-ahead.
+
+## 2026-12-02 — MR30/MR60 footprints + 3D models (branch feat/mr-connectors, LOCAL, not pushed)
+- User: fetch remaining datasheets and build the 3D models with CadQuery. Fetched (curl, session scratchpad only) and read as images: MR30PB-FB (2025V0 and older v1.2), MR30PW-M30, MR30PW-F30, MR60PB-M, MR60PW-M. Datasheet URLs found by a web-fetch subagent (data, verified by downloading). `mr30pb-m.pdf` download is not a valid PDF. No datasheet/page found for MR60PB-F, MR60PW-F, MR30PB-M.
+- Installed in scratchpad venvs (not in repo): PyMuPDF (render PDFs), CadQuery 2.8.0 (3D).
+- Created `scripts/gen_mr_connectors.py` (needs CadQuery) and generated 5 footprints + 5 STEP models. Pad/hole positions come from the datasheet PCB-layout drawings (pitch 3.5 mm Ø1.80 for MR30, 5.5 mm Ø2.90/3.20 for MR60); drill = nominal + 0.05 mm (datasheets give +0.10/0); annular ring 0.6 mm (my choice); mounting holes/slots of the horizontal parts are unnumbered plated pads (my assumption). Body outline and 3D orientation are my reading of the outline drawings (approximate); 3D models are plain boxes + pin tails, no fine detail.
+- Rules check: reference hidden; connectors exempt from pin 1; no `+` mark (3 equal pins, none is positive) — to confirm with user. 3D model path form follows the library.
+- Verified: kicad-cli loads/renders all 47 footprints; library validator 0 errors (29 warnings, unchanged); 3D link check OK; STEP files re-import with bounding boxes as expected. NOT verified: 3D alignment in KiCad's 3D viewer, datasheet match beyond my reading of the drawings.
+- Not created: MR30PB-M (vertical male), MR60PB-F, MR60PW-F (no usable datasheet).
