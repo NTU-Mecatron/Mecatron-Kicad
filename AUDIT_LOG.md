@@ -171,3 +171,7 @@ Mecatron-PCB-Resources (user asked to delete):
 - Deleted remote: consolidate/library-docs, docs/maintainer-docs, documentation-sop, feat/parts-db, fix/broken-3d-links. Deleted local: backup/docs-maintainer-docs-pre-rebase, tmp/integration, and the local copies of the above plus the merged log branch after push.
 - Tip SHAs at deletion (recoverable with `git branch <name> <sha>` while objects remain, or via GitHub's restore button on the closed PRs):  consolidate/library-docs=ce0bd21 docs/maintainer-docs=2ac8231 documentation-sop=12f5ed7 feat/parts-db=eba8a74 fix/broken-3d-links=424c755 backup/docs-maintainer-docs-pre-rebase=46f975b tmp/integration=2e0c22f
 - Kept: main, fix_fuse (PR #23, not mine).
+
+## 2026-12-02 — U V W marks on the 3-pin MR connectors (user decision: "if its 3 pins, use uvw")
+- `scripts/gen_mr_connectors.py`: added `label_y` per part and three silkscreen texts `U`, `V`, `W` (1 mm, 0.15 stroke) at pins 1, 2, 3; regenerated the 5 MR footprints and STEP models. Labels sit inside the body outline, except MR30PB-F (outside, below the body, because the body is only 5.3 mm wide). Anchors unchanged (courtyard center); library validator 0 errors.
+- Rule added in the rules repo (PR #4) and in AGENTS.md / docs/CONTRIBUTING.md here. Pin order U=1, V=2, W=3 is my assumption. The generator is not deterministic (new UUIDs per run), so regenerated files show large diffs.
