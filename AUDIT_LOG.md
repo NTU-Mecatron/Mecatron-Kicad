@@ -53,3 +53,7 @@ WARNINGS: ESP32-C3-MINI-1 and Teensy40 point at absolute paths on someone's lapt
 
 ## 2026-12-02 — Commit, push, PR (authorised: "New branch + PR")
 - Committed all of the above on `docs/maintainer-docs`, pushed to origin, opened PR to `main`. No merge performed.
+
+## 2026-12-02 — Fix broken 3D links (separate PR, user-requested)
+- Branch `fix/broken-3d-links` from main; edited only the `(model ...)` path in `CONN_JST_XH_B3B-XH-AM_1x03_P2.50mm_Vertical.kicad_mod` (-> `Conn.3dshapes/Conn_JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step`) and `RELAY-G8PM1AW7RDC12.kicad_mod` (-> `Relay.3dshapes/G8PM-1AW7R_DC12.step`). Validator: 0 errors after. 3D alignment not visually verified. PR opened, not merged.
+- Left unfixed (no model file in repo): ESP32-C3-MINI-1, Teensy40 absolute paths.
