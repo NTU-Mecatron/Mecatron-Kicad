@@ -6,7 +6,7 @@
 	(descr "Connector XT60 Horizontal PCB Female, https://www.tme.eu/en/Document/9b8d0c5eb7094295f3d3112c214d3ade/XT60PW%20SPEC.pdf")
 	(tags "RC Connector XT60")
 	(property "Reference" "REF**"
-		(at -3.6 -16.5 0)
+		(at 0 -9.85 0)
 		(layer "F.SilkS")
 		(uuid "4ba06b66-7669-4c70-b585-f5d4c9c33527")
 		(effects
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "AMASS_XT60PW-F_1x02_P7.20mm_Horizontal"
-		(at -3.6 4 0)
+		(at 0 10.65 0)
 		(layer "F.Fab")
 		(uuid "60ff6322-62e2-4602-9bc0-7a0f0a5ecfbf")
 		(effects
@@ -28,7 +28,7 @@
 		)
 	)
 	(property "Datasheet" ""
-		(at 0 0 0)
+		(at 3.6 6.65 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
@@ -41,7 +41,7 @@
 		)
 	)
 	(property "Description" ""
-		(at 0 0 0)
+		(at 3.6 6.65 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
@@ -55,8 +55,8 @@
 	)
 	(attr through_hole)
 	(fp_line
-		(start -11.46 -7.76)
-		(end -11.46 -2.15)
+		(start -7.86 -1.11)
+		(end -7.86 4.5)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -65,8 +65,8 @@
 		(uuid "4db55cb8-197b-4402-871f-ce582b65664b")
 	)
 	(fp_line
-		(start -11.46 -7.76)
-		(end -10.61 -7.76)
+		(start -7.86 -1.11)
+		(end -7.01 -1.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -75,8 +75,8 @@
 		(uuid "9aedbb9e-8340-4899-b813-05b23382a36b")
 	)
 	(fp_line
-		(start -10.61 -15.46)
-		(end -10.61 -7.76)
+		(start -7.01 -8.81)
+		(end -7.01 -1.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -85,8 +85,8 @@
 		(uuid "fa918b6d-f6cf-4471-be3b-4ff713f55a2e")
 	)
 	(fp_line
-		(start -10.61 -15.46)
-		(end 3.41 -15.46)
+		(start -7.01 -8.81)
+		(end 7.01 -8.81)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -95,8 +95,8 @@
 		(uuid "f1a9fb80-4cc4-410f-9616-e19c969dcab5")
 	)
 	(fp_line
-		(start -6.05 1.96)
-		(end -2.31 1.96)
+		(start -2.45 8.61)
+		(end 1.29 8.61)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -105,8 +105,8 @@
 		(uuid "16121028-bdf5-49c0-aae7-e28fe5bfa771")
 	)
 	(fp_line
-		(start 3.41 -15.46)
-		(end 3.41 -7.76)
+		(start 7.01 -8.81)
+		(end 7.01 -1.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -115,8 +115,8 @@
 		(uuid "fea7c5d1-76d6-41a0-b5e3-29889dbb8ce0")
 	)
 	(fp_line
-		(start 3.41 -7.76)
-		(end 4.26 -7.76)
+		(start 7.01 -1.11)
+		(end 7.86 -1.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -125,8 +125,8 @@
 		(uuid "9031bb33-c6aa-4758-bf5c-3274ed3ebab7")
 	)
 	(fp_line
-		(start 4.26 -7.76)
-		(end 4.26 -2.15)
+		(start 7.86 -1.11)
+		(end 7.86 4.5)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -135,9 +135,9 @@
 		(uuid "e97b5984-9f0f-43a4-9b8a-838eef4cceb2")
 	)
 	(fp_arc
-		(start -8.5899 1.808718)
-		(mid -10.677645 0.302568)
-		(end -11.46 -2.15)
+		(start -4.9899 8.458718)
+		(mid -7.077645 6.952568)
+		(end -7.86 4.5)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -146,9 +146,9 @@
 		(uuid "6bd115d6-07e0-45db-8f2e-3cbb0429104f")
 	)
 	(fp_arc
-		(start 4.26 -2.15)
-		(mid 3.727162 -0.126139)
-		(end 2.266806 1.372958)
+		(start 7.86 4.5)
+		(mid 7.327162 6.523861)
+		(end 5.866806 8.022958)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -157,8 +157,8 @@
 		(uuid "d0a0deb1-4f0f-4ede-b730-2c6d67cb9618")
 	)
 	(fp_line
-		(start -11.85 -15.85)
-		(end -11.85 2.55)
+		(start -8.25 -9.2)
+		(end -8.25 9.2)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -167,8 +167,8 @@
 		(uuid "997c2f12-73ba-4c01-9ee0-42e37cbab790")
 	)
 	(fp_line
-		(start -11.85 -15.85)
-		(end 4.65 -15.85)
+		(start -8.25 -9.2)
+		(end 8.25 -9.2)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -177,8 +177,8 @@
 		(uuid "1199146e-a60b-416a-b503-e77d6d2892f9")
 	)
 	(fp_line
-		(start 4.65 2.55)
-		(end -11.85 2.55)
+		(start 8.25 9.2)
+		(end -8.25 9.2)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -187,8 +187,8 @@
 		(uuid "c8fd9dd3-06ad-4146-9239-0065013959ef")
 	)
 	(fp_line
-		(start 4.65 2.55)
-		(end 4.65 -15.85)
+		(start 8.25 9.2)
+		(end 8.25 -9.2)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -197,8 +197,8 @@
 		(uuid "afd38b10-2eca-4abe-aed1-a96fb07ffdbe")
 	)
 	(fp_line
-		(start -11.35 -7.65)
-		(end -11.35 -2.15)
+		(start -7.75 -1)
+		(end -7.75 4.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -207,8 +207,8 @@
 		(uuid "477892a1-722e-4cda-bb6c-fcdb8ba5f93e")
 	)
 	(fp_line
-		(start -11.35 -7.65)
-		(end 4.15 -7.65)
+		(start -7.75 -1)
+		(end 7.75 -1)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -217,8 +217,8 @@
 		(uuid "4d586a18-26c5-441e-a9ff-8125ee516126")
 	)
 	(fp_line
-		(start -10.5 -15.35)
-		(end 3.3 -15.35)
+		(start -6.9 -8.7)
+		(end 6.9 -8.7)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -227,8 +227,8 @@
 		(uuid "9186fd02-f30d-4e17-aa38-378ab73e3908")
 	)
 	(fp_line
-		(start -10.5 -7.65)
-		(end -10.5 -15.35)
+		(start -6.9 -1)
+		(end -6.9 -8.7)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -237,8 +237,8 @@
 		(uuid "479331ff-c540-41f4-84e6-b48d65171e59")
 	)
 	(fp_line
-		(start -7.35 1.85)
-		(end 0.15 1.85)
+		(start -3.75 8.5)
+		(end 3.75 8.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -247,8 +247,8 @@
 		(uuid "aa130053-a451-4f12-97f7-3d4d891a5f83")
 	)
 	(fp_line
-		(start 3.3 -7.65)
-		(end 3.3 -15.35)
+		(start 6.9 -1)
+		(end 6.9 -8.7)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -257,8 +257,8 @@
 		(uuid "cc15f583-a41b-43af-ba94-a75455506a96")
 	)
 	(fp_line
-		(start 4.15 -7.65)
-		(end 4.15 -2.15)
+		(start 7.75 -1)
+		(end 7.75 4.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -267,9 +267,9 @@
 		(uuid "b09666f9-12f1-4ee9-8877-2292c94258ca")
 	)
 	(fp_arc
-		(start -7.385 1.885)
-		(mid -10.203176 0.688678)
-		(end -11.35 -2.15)
+		(start -3.785 8.535)
+		(mid -6.603176 7.338678)
+		(end -7.75 4.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -278,9 +278,9 @@
 		(uuid "98b00c9d-9188-4bce-aa70-92d12dd9cf82")
 	)
 	(fp_arc
-		(start 4.15 -2.15)
-		(mid 2.978427 0.678427)
-		(end 0.15 1.85)
+		(start 7.75 4.5)
+		(mid 6.578427 7.328427)
+		(end 3.75 8.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -289,7 +289,7 @@
 		(uuid "a24ce0e2-fdd3-4e6a-b754-5dee9713dd27")
 	)
 	(fp_text user "-"
-		(at 2.8 2.5 0)
+		(at 6.4 9.15 0)
 		(layer "F.SilkS")
 		(uuid "3f43d730-2a73-49fe-9672-32428e7f5b49")
 		(effects
@@ -300,7 +300,7 @@
 		)
 	)
 	(fp_text user "+"
-		(at -9.5 2.5 0)
+		(at -5.9 9.15 0)
 		(layer "F.SilkS")
 		(uuid "9186dae5-6dc3-4744-9f90-e697559c6ac8")
 		(effects
@@ -311,7 +311,7 @@
 		)
 	)
 	(fp_text user "${REFERENCE}"
-		(at -3.6 -3.6 0)
+		(at 0 3.05 0)
 		(layer "F.Fab")
 		(uuid "e7369115-d491-4ef3-be3d-f5298992c3e8")
 		(effects
@@ -322,7 +322,7 @@
 		)
 	)
 	(pad "" thru_hole rect
-		(at -10.35 -6)
+		(at -6.75 0.65)
 		(size 0.9 2)
 		(drill oval 0.6 1.7)
 		(layers "*.Cu" "*.Mask")
@@ -330,7 +330,7 @@
 		(uuid "c3c499b1-9227-4e4b-9982-f9f1aa6203b9")
 	)
 	(pad "" thru_hole rect
-		(at 3.15 -6)
+		(at 6.75 0.65)
 		(size 0.9 2)
 		(drill oval 0.6 1.7)
 		(layers "*.Cu" "*.Mask")
@@ -338,7 +338,7 @@
 		(uuid "fb30f9bb-6a0b-4d8a-82b0-266eab794bc6")
 	)
 	(pad "+" thru_hole circle
-		(at -7.2 0)
+		(at -3.6 6.65)
 		(size 4.1 4.1)
 		(drill 2.7)
 		(layers "*.Cu" "*.Mask")
@@ -346,7 +346,7 @@
 		(uuid "97fe2a5c-4eee-4c7a-9c43-47749b396494")
 	)
 	(pad "-" thru_hole roundrect
-		(at 0 0)
+		(at 3.6 6.65)
 		(size 4.1 4.1)
 		(drill 2.7)
 		(layers "*.Cu" "*.Mask")
@@ -1397,7 +1397,7 @@
 	)
 	(model "${KICAD9_3RD_PARTY}/3dmodels/mecatron-kicad-lib/Conn.3dshapes/Conn_XT60PW-F_Hori.step"
 		(offset
-			(xyz -3.5 0 0)
+			(xyz 0.1 -6.65 0)
 		)
 		(scale
 			(xyz 1 1 1)
