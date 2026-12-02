@@ -122,3 +122,7 @@ Mecatron-PCB-Resources (user asked to delete):
 ## 2026-12-02 — Combined PR opened; superseded PRs closed
 - Pushed `consolidate/library-docs`, opened PR #28 -> main. Closed #25, #26, #27 as superseded (comment links #28). Not merged. #14 left open until #28 merges (user chose: close #14 as superseded after merge).
 - Rules repo: pushed the public-repo fixes onto PR #1's branch. Merge order planned: rules #1 -> bump `ee-rules` pin in #28 -> merge #28 -> close #14. Each merge needs user go-ahead.
+
+## 2026-12-02 — #28 and #14 merged; cleanup state
+- #28 merged into main (f633d8d) by the user at 10:54:49Z; #14 (documentation-sop) was also merged by someone at 10:54:51Z, so my "close #14 as superseded" was impossible (GitHub: already merged). Verified main afterwards: `docs/SOP.md`, `component-directory/`, `custom-components/` are absent; `docs/PCM_INSTALLATION.md`, `parts-db/`, `ee-rules` present.
+- Remaining open PR in Mecatron-Kicad: #23 (fix_fuse, not mine, review required). Stale remote branches left in place (not asked to delete): consolidate/library-docs, docs/maintainer-docs, documentation-sop, feat/parts-db, fix/broken-3d-links. Local branches: backup/docs-maintainer-docs-pre-rebase, tmp/integration.
