@@ -156,3 +156,9 @@ Mecatron-PCB-Resources (user asked to delete):
   - symbols: 32 of 32 `get_symbol_info` OK (19 + 13), both libraries `list_lib_symbols` and `export_symbol_svg` OK, 32 SVGs.
 - Scope of this check: parses and renders only. NOT verified: dimensions vs datasheets, pin functions, 3D models, rule conformance (silkscreen/pin 1/`+`), JLCPCB data. An earlier run crashed on a print-encoding error in my script (U+03A9) after the footprint step; fixed and symbols rerun.
 - Uninstall: `claude mcp remove kicad --scope user`; delete the venv folder.
+
+## 2026-12-02 — Footprint audit against PCB rules (report only; no footprint changed)
+- Script (session scratchpad, not committed) parsed all 42 `.kicad_mod` with `plugin/.../sexpr.py`. Full output: scratchpad `footprint_audit.txt`.
+- Result: 13 clean, 29 with findings. Counts: reference designator visible on silkscreen 24; no pin-1 marker found 16 (HEURISTIC: silk circle/arc/poly or "1" text; needs visual check); connector without `+` mark 4 (CONN-XT90PB-F/M_Vertical, CONN_XT60-F/M_Vertical); no pad numbered 1 on 2 (FK407ZG, RELAY-G8PM1AW7RDC12).
+- Silkscreen text: 0 findings. All 56+ visible silk texts are >= 1.0 mm high and >= 0.1 mm stroke (parser check confirmed values were read).
+- Caveats: `Mecatron_Logo` exempt; connector detection by name/description; passives such as R_2512 may not need a pin-1 mark (rule says "except connectors" only); pin-1 and `+` placement/correctness NOT checked, only presence.
