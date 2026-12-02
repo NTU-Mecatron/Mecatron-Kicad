@@ -224,3 +224,7 @@ Mecatron-PCB-Resources (user asked to delete):
 - Found `Conn_UVW` in `symbols/mecatron-common1.kicad_sym` (pin numbers `u`, `v`, `w`; pin names Pin_1..Pin_3; empty Footprint field; `ki_fp_filters` = `Connector*:*_1x??_*`, which does not match `CONN_MR*`). It is not used in the user's local schematics.
 - My 5 MR footprints had pads 1, 2, 3 (mismatch). Generator now names pads `u`, `v`, `w`; regenerated; check script confirms pad names equal the symbol pin numbers for all 5; kicad-cli loads 47 footprints; validator 0 errors.
 - Symbol not changed. Open: pin names `Pin_1..3` vs U/V/W display, empty default footprint, and the filter pattern.
+
+## 2026-12-02 — Conn_UVW symbol updated (user decision: change pin names and filter)
+- `symbols/mecatron-common1.kicad_sym`, symbol `Conn_UVW` only: pin names `Pin_1/2/3` -> `U/V/W`; `ki_fp_filters` `Connector*:*_1x??_*` -> `Connector*:*_1x??_* mecatron-lib:CONN_MR*`. Pin numbers `u/v/w`, geometry and all other symbols untouched (4 lines changed). Verified: kicad-cli loads and renders the library (19 symbols in this file).
+- Not set: the symbol's default Footprint field stays empty (several footprints fit: MR30/MR60, vertical/horizontal, both genders). The filter is untested in KiCad's chooser. The symbol was unused in the user's local schematics, so no schematic should change.
