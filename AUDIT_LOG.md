@@ -65,3 +65,13 @@ WARNINGS: ESP32-C3-MINI-1 and Teensy40 point at absolute paths on someone's lapt
 
 ## 2026-12-02 — Force-push of docs/maintainer-docs (user-approved)
 - `git push --force-with-lease` with lease on remote tip `46f975b` (verified equal to local backup branch) -> remote now `550ded3`. No other commits overwritten. PR #25 diff now also contains #14's changes until #14 merges.
+
+## 2026-12-02 — Org-wide rules: decisions and read-only org survey
+User decisions: org-wide rules live in a NEW dedicated rules repo; delivered via template repo + synced AGENTS.md; enforced by a reusable CI workflow; agent to survey the org.
+Survey (read-only `gh api` tree listing of all 184 NTU-Mecatron repos; script in session scratchpad, no clones, no writes):
+- 31 repos contain KiCad files (.kicad_pro/sch/pcb). 30 use the `HDK/` layout; exceptions: `jetson-condition-monitoring` (`schematic/`) and this repo.
+- `HDK/` project folder naming is inconsistent: `-vX`/`-v1` suffix (per SOP) in some (PDU-vX, Backplane-vX, Finding-Nemo-*), none in others (`USV_CESS`, `BQ40Z80_Board`, `Poseidon PDUC.kicad_pro` at HDK root, `ROV-Remote-Controller.kicad_pro` at HDK root, spaces in names). Nested one deeper in several (`HDK/PCBs/RemoteControl`, `HDK/UAV-PDU-Stack/...`).
+- Template-shaped repos with an empty HDK exist (`ee-usb-expansion`, `ee-eth-expansion`, `EE-VEHX`, `ee-27p1-escbp`, `ee-plans-*`): `.gitignore`, 3 licence files, `citation.cff`, `HDK/`, `SDK/`, `docs/{CHANGELOG,README,HDK,SDK,assets,datasheets}`. This looks like the de-facto org template (not verified which repo is the GitHub template — none is flagged `isTemplate`).
+- `Mecatron-PCB-Resources` appears to be an older home of the custom-components projects; relationship to this library unknown.
+- Project-local lib tables (`fp-lib-table`/`sym-lib-table`) found in 5 repos (uav-pdu, ideal-diode, HV/LV-PDU): none reference "mecatron". This does NOT show whether designs use Mecatron parts (PCM libs register globally); that needs a scan of `mecatron-lib:` references inside .kicad_sch/.kicad_pcb — not done.
+- No repo is archived or flagged as a template.
