@@ -123,7 +123,7 @@ def footprint(n, p):
     ]
     for i in range(3):
         shape = "rect" if i == 0 else "circle"
-        out.append(f'\t(pad "{i + 1}" thru_hole {shape} (at {X(i * pitch):g} {Y(0):g}) (size {pad:g} {pad:g}) (drill {dr:g}) (layers "*.Cu" "*.Mask") (uuid "{U()}"))')
+        out.append(f'\t(pad "{"uvw"[i]}" thru_hole {shape} (at {X(i * pitch):g} {Y(0):g}) (size {pad:g} {pad:g}) (drill {dr:g}) (layers "*.Cu" "*.Mask") (uuid "{U()}"))')
     for e in p["extra"]:
         dw, dl, pw, pl = extra_size(e)
         if e[0] == "round":

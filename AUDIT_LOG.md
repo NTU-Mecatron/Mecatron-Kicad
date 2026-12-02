@@ -219,3 +219,8 @@ Mecatron-PCB-Resources (user asked to delete):
 ## 2026-12-02 — U V W marks on the 3-pin MR connectors (user decision: "if its 3 pins, use uvw")
 - `scripts/gen_mr_connectors.py`: added `label_y` per part and three silkscreen texts `U`, `V`, `W` (1 mm, 0.15 stroke) at pins 1, 2, 3; regenerated the 5 MR footprints and STEP models. Labels sit inside the body outline, except MR30PB-F (outside, below the body, because the body is only 5.3 mm wide). Anchors unchanged (courtyard center); library validator 0 errors.
 - Rule added in the rules repo (PR #4) and in AGENTS.md / docs/CONTRIBUTING.md here. Pin order U=1, V=2, W=3 is my assumption. The generator is not deterministic (new UUIDs per run), so regenerated files show large diffs.
+
+## 2026-12-02 — MR pads renamed to match the existing Conn_UVW symbol (user: "theres a symbol for the uvw connectors")
+- Found `Conn_UVW` in `symbols/mecatron-common1.kicad_sym` (pin numbers `u`, `v`, `w`; pin names Pin_1..Pin_3; empty Footprint field; `ki_fp_filters` = `Connector*:*_1x??_*`, which does not match `CONN_MR*`). It is not used in the user's local schematics.
+- My 5 MR footprints had pads 1, 2, 3 (mismatch). Generator now names pads `u`, `v`, `w`; regenerated; check script confirms pad names equal the symbol pin numbers for all 5; kicad-cli loads 47 footprints; validator 0 errors.
+- Symbol not changed. Open: pin names `Pin_1..3` vs U/V/W display, empty default footprint, and the filter pattern.
