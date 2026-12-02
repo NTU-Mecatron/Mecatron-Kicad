@@ -57,3 +57,8 @@ WARNINGS: ESP32-C3-MINI-1 and Teensy40 point at absolute paths on someone's lapt
 ## 2026-12-02 — Fix broken 3D links (separate PR, user-requested)
 - Branch `fix/broken-3d-links` from main; edited only the `(model ...)` path in `CONN_JST_XH_B3B-XH-AM_1x03_P2.50mm_Vertical.kicad_mod` (-> `Conn.3dshapes/Conn_JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step`) and `RELAY-G8PM1AW7RDC12.kicad_mod` (-> `Relay.3dshapes/G8PM-1AW7R_DC12.step`). Validator: 0 errors after. 3D alignment not visually verified. PR opened, not merged.
 - Left unfixed (no model file in repo): ESP32-C3-MINI-1, Teensy40 absolute paths.
+
+## 2026-12-02 — Rebase of docs/maintainer-docs (LOCAL ONLY, not pushed)
+- User asked to rebase onto `origin/documentation-sop` (PR #14, still unmerged; `origin/main` unchanged at d699c1f). `documentation-sop` is 26 commits behind `main`, so a literal rebase replays main's history and conflicts in 4S_Holder.kicad_mod — aborted.
+- Instead: local `tmp/integration` = `origin/main` + merge of `origin/documentation-sop` (clean), then `git rebase --onto tmp/integration origin/main` of my 3 commits. One conflict, `docs/README.md`, resolved by keeping #14's text and adding the `scripts/` line and Documentation section. #14's removal of the README "To Do" list was kept (not mine to reverse). `AGENTS.md` now points at `docs/SOP.md`.
+- Backup of pre-rebase state: local branch `backup/docs-maintainer-docs-pre-rebase`. Pushing requires a force-push of `docs/maintainer-docs`; awaiting approval.
