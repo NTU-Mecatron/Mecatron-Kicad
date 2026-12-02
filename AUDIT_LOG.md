@@ -95,3 +95,8 @@ Mecatron-PCB-Resources (user asked to delete):
 - Verified `generateLib.py` output zip contains 0 files from `ee-rules/` (explicit include list). Local test build artifacts (`dist/`, `pcm/`, gitignored) deleted.
 - Caveats noted for maintainers: Mecatron-Kicad is PUBLIC, the rules repo is PRIVATE — outsiders cannot fetch the submodule (the library itself is unaffected) and the private repo's name becomes visible in `.gitmodules`; GitHub Actions workflows that use `submodules:` checkout would need a token. Path name `ee-rules/` was my choice (not specified).
 - AGENTS.md, docs/CONTRIBUTING.md, docs/README.md updated to describe it.
+
+## 2026-12-02 — Rules repo made public; submodule pushed
+- User made Mecatron-EE-Rules public (verified: `gh repo view` = PUBLIC; anonymous HTTP 200). The public/private submodule caveat above no longer applies; outsiders can fetch `ee-rules/`.
+- Pushed `docs/maintainer-docs` (submodule commit) to PR #25 on user instruction ("it is public now" in answer to the push question).
+- Follow-ups: rules-repo workflow header/README still say "private" and need updating; Actions access setting for reuse across repos should be re-evaluated (public repos' reusable workflows are callable without RULES_TOKEN).
