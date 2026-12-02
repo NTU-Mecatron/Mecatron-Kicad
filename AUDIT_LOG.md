@@ -140,3 +140,11 @@ Mecatron-PCB-Resources (user asked to delete):
 - Datasheets found: MR60PB-M, MR30PB-FB, MR30PW-M30, MR60PW-M. NOT found yet: MR60PB-F, MR60PW-F, MR30PW-F datasheets (product pages exist for MR60-FB, MR30PW-F), MR30PB-M.
 - 3D models: SnapEDA, Ultra Librarian, GrabCAD need an account/login; no download attempted. Old MR30PB-FB/M STEP files are in git history (deleted in db3590b) and in the retired Mecatron-PCB-Resources repo.
 - Decision pending from user before any footprint file is written.
+## 2026-12-02 — #28 and #14 merged; cleanup state
+- #28 merged into main (f633d8d) by the user at 10:54:49Z; #14 (documentation-sop) was also merged by someone at 10:54:51Z, so my "close #14 as superseded" was impossible (GitHub: already merged). Verified main afterwards: `docs/SOP.md`, `component-directory/`, `custom-components/` are absent; `docs/PCM_INSTALLATION.md`, `parts-db/`, `ee-rules` present.
+- Remaining open PR in Mecatron-Kicad: #23 (fix_fuse, not mine, review required). Stale remote branches left in place (not asked to delete): consolidate/library-docs, docs/maintainer-docs, documentation-sop, feat/parts-db, fix/broken-3d-links. Local branches: backup/docs-maintainer-docs-pre-rebase, tmp/integration.
+
+## 2026-12-02 — Stale branches deleted (user-approved)
+- Deleted remote: consolidate/library-docs, docs/maintainer-docs, documentation-sop, feat/parts-db, fix/broken-3d-links. Deleted local: backup/docs-maintainer-docs-pre-rebase, tmp/integration, and the local copies of the above plus the merged log branch after push.
+- Tip SHAs at deletion (recoverable with `git branch <name> <sha>` while objects remain, or via GitHub's restore button on the closed PRs):  consolidate/library-docs=ce0bd21 docs/maintainer-docs=2ac8231 documentation-sop=12f5ed7 feat/parts-db=eba8a74 fix/broken-3d-links=424c755 backup/docs-maintainer-docs-pre-rebase=46f975b tmp/integration=2e0c22f
+- Kept: main, fix_fuse (PR #23, not mine).
