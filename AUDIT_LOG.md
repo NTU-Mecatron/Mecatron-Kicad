@@ -62,3 +62,6 @@ WARNINGS: ESP32-C3-MINI-1 and Teensy40 point at absolute paths on someone's lapt
 - User asked to rebase onto `origin/documentation-sop` (PR #14, still unmerged; `origin/main` unchanged at d699c1f). `documentation-sop` is 26 commits behind `main`, so a literal rebase replays main's history and conflicts in 4S_Holder.kicad_mod — aborted.
 - Instead: local `tmp/integration` = `origin/main` + merge of `origin/documentation-sop` (clean), then `git rebase --onto tmp/integration origin/main` of my 3 commits. One conflict, `docs/README.md`, resolved by keeping #14's text and adding the `scripts/` line and Documentation section. #14's removal of the README "To Do" list was kept (not mine to reverse). `AGENTS.md` now points at `docs/SOP.md`.
 - Backup of pre-rebase state: local branch `backup/docs-maintainer-docs-pre-rebase`. Pushing requires a force-push of `docs/maintainer-docs`; awaiting approval.
+
+## 2026-12-02 — Force-push of docs/maintainer-docs (user-approved)
+- `git push --force-with-lease` with lease on remote tip `46f975b` (verified equal to local backup branch) -> remote now `550ded3`. No other commits overwritten. PR #25 diff now also contains #14's changes until #14 merges.
