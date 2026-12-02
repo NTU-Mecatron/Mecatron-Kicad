@@ -6,7 +6,7 @@
 	(descr "12V 60A Automotive Relay")
 	(tags "Relay or Contactor")
 	(property "Reference" "K**"
-		(at -0.0005 0 0)
+		(at 0.0395 0 0)
 		(layer "F.SilkS")
 		(hide yes)
 		(uuid "bbc62e92-0189-4fe4-8645-3a2214e7d5a8")
@@ -18,7 +18,7 @@
 		)
 	)
 	(property "Value" "RELAY-G8PM1AW7RDC12"
-		(at -0.0005 0 0)
+		(at 0.0395 0 0)
 		(layer "F.SilkS")
 		(hide yes)
 		(uuid "a12a636b-be91-4d7e-92f5-d06158101c0f")
@@ -30,7 +30,7 @@
 		)
 	)
 	(property "Datasheet" ""
-		(at -5.2125 -3.5 0)
+		(at -5.1725 -3.5 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "148ac000-e01e-407a-b10a-1b9cb47c16e1")
@@ -42,7 +42,7 @@
 		)
 	)
 	(property "Description" ""
-		(at -5.2125 -3.5 0)
+		(at -5.1725 -3.5 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "b6a23f2b-5f7f-4e24-95b7-5927b6d1d0c1")
@@ -55,8 +55,8 @@
 	)
 	(attr through_hole)
 	(fp_line
-		(start -7.9125 -3.5)
-		(end -7.9125 -3.5)
+		(start -7.8725 -3.5)
+		(end -7.8725 -3.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -65,8 +65,8 @@
 		(uuid "b28481c4-abff-4167-a39d-308e3d54f086")
 	)
 	(fp_line
-		(start -7.8125 -3.5)
-		(end -7.8125 -3.5)
+		(start -7.7725 -3.5)
+		(end -7.7725 -3.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -75,8 +75,8 @@
 		(uuid "125f9739-7a09-44ef-a251-35b2558f4a9c")
 	)
 	(fp_line
-		(start -7.3625 -6.2)
-		(end -1.3625 -6.2)
+		(start -7.3225 -6.2)
+		(end -1.3225 -6.2)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -85,8 +85,8 @@
 		(uuid "dd76ad63-1079-43a3-aeec-c3bd3c0e4009")
 	)
 	(fp_line
-		(start -7.3625 6.2)
-		(end -7.3625 -6.2)
+		(start -7.3225 6.2)
+		(end -7.3225 -6.2)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -95,8 +95,8 @@
 		(uuid "ed5e8fd9-af05-409c-a8ba-93cd2dda1f77")
 	)
 	(fp_line
-		(start -1.3625 6.2)
-		(end -7.3625 6.2)
+		(start -1.3225 6.2)
+		(end -7.3225 6.2)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -105,8 +105,8 @@
 		(uuid "a3cad1b0-3f60-40ff-8fbb-d4e544ef3519")
 	)
 	(fp_line
-		(start 7.0375 -2.54)
-		(end 7.0375 2.54)
+		(start 7.0775 -2.54)
+		(end 7.0775 2.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -115,9 +115,9 @@
 		(uuid "b60ff40c-3b12-49f5-bbbc-f4140da6bd0d")
 	)
 	(fp_arc
-		(start -7.9125 -3.5)
-		(mid -7.8625 -3.55)
-		(end -7.8125 -3.5)
+		(start -7.8725 -3.5)
+		(mid -7.8225 -3.55)
+		(end -7.7725 -3.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -126,9 +126,9 @@
 		(uuid "aa713ed7-78ad-468a-9353-01275edbaf37")
 	)
 	(fp_arc
-		(start -7.8125 -3.5)
-		(mid -7.8625 -3.45)
-		(end -7.9125 -3.5)
+		(start -7.7725 -3.5)
+		(mid -7.8225 -3.45)
+		(end -7.8725 -3.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -137,48 +137,8 @@
 		(uuid "ee3a05b4-d661-4f74-b7a7-7457fc495bdb")
 	)
 	(fp_line
-		(start -8.3625 -7.375)
-		(end -8.3625 7.375)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "2f47406d-fcdc-4c53-ba46-6a80eaf47b41")
-	)
-	(fp_line
-		(start -8.3625 7.375)
-		(end 8.3625 7.375)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "33feb86a-b794-420f-823d-15dd30d0befd")
-	)
-	(fp_line
-		(start 8.3625 -7.375)
-		(end -8.3625 -7.375)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "f6d27dad-2f42-4a48-9630-86a56b053095")
-	)
-	(fp_line
-		(start 8.3625 7.375)
-		(end 8.3625 -7.375)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "e1cbc1dc-a26f-4f56-bd14-0dd378c9048b")
-	)
-	(fp_line
-		(start -7.3625 -6.2)
-		(end -7.3625 6.2)
+		(start -7.3225 -6.2)
+		(end -7.3225 6.2)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -187,8 +147,8 @@
 		(uuid "240429a1-4cbb-4960-90dc-3592fa65e3a3")
 	)
 	(fp_line
-		(start -7.3625 6.2)
-		(end 7.0375 6.2)
+		(start -7.3225 6.2)
+		(end 7.0775 6.2)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -197,8 +157,8 @@
 		(uuid "5de7dfe5-80df-43b8-9ec5-912873afb464")
 	)
 	(fp_line
-		(start 7.0375 -6.2)
-		(end -7.3625 -6.2)
+		(start 7.0775 -6.2)
+		(end -7.3225 -6.2)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -207,8 +167,8 @@
 		(uuid "cddf4bdb-3867-4808-922f-dfc9f71f8084")
 	)
 	(fp_line
-		(start 7.0375 6.2)
-		(end 7.0375 -6.2)
+		(start 7.0775 6.2)
+		(end 7.0775 -6.2)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -217,7 +177,7 @@
 		(uuid "1d38c88f-4da7-4d5e-aaed-c365f4775583")
 	)
 	(fp_text user "${REFERENCE}"
-		(at -0.0005 0 0)
+		(at 0.0395 0 0)
 		(layer "F.Fab")
 		(uuid "ba8b927b-60ce-4abb-a08d-6cf774f34f41")
 		(effects
@@ -227,48 +187,48 @@
 			)
 		)
 	)
-	(pad "13" thru_hole circle
-		(at 5.7875 -4.8)
+	(pad "5" thru_hole circle
+		(at 5.8275 -4.8)
 		(size 3.15 3.15)
 		(drill 2.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "a27d2f7c-16fe-4dad-8ca5-f0f45386bd1d")
 	)
-	(pad "13" thru_hole circle
-		(at 5.7875 4.8)
+	(pad "4" thru_hole circle
+		(at 5.8275 4.8)
 		(size 3.15 3.15)
 		(drill 2.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "d6fc19bb-c1e1-40cf-967e-b98b7cad28b9")
 	)
-	(pad "14" thru_hole rect
-		(at -5.2125 -3.5)
+	(pad "1" thru_hole rect
+		(at -5.1725 -3.5)
 		(size 3.15 3.15)
 		(drill 2.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "e2c37126-1e66-41ef-ae5e-91f92825819f")
 	)
-	(pad "14" thru_hole circle
-		(at -5.2125 3.5)
+	(pad "2" thru_hole circle
+		(at -5.1725 3.5)
 		(size 3.15 3.15)
 		(drill 2.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "28ed1380-e024-4d50-9c6a-18a275473d3b")
 	)
-	(pad "A1" thru_hole circle
-		(at 0.7875 5)
+	(pad "3" thru_hole circle
+		(at 0.8275 5)
 		(size 2.25 2.25)
 		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "c198778d-1de2-4304-ad96-093d25627e8f")
 	)
-	(pad "A2" thru_hole circle
-		(at 0.7875 -5)
+	(pad "6" thru_hole circle
+		(at 0.8275 -5)
 		(size 2.25 2.25)
 		(drill 1.5)
 		(layers "*.Cu" "*.Mask")
@@ -915,9 +875,11 @@
 			(checksum "B05E5B29CC55639A249CF8FB2BE8605D")
 		)
 	)
+	(fp_circle (center -7.748 -3.5) (end -7.348 -3.5) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "266d870f-ac7a-4b29-a836-e6951534c4f2"))
+	(fp_rect (start -8.4 -7.38) (end 8.4 7.38) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "344b69c8-503f-477b-9d7f-357d4558748b"))
 	(model "${KICAD9_3RD_PARTY}/3dmodels/mecatron-kicad-lib/Relay.3dshapes/G8PM-1AW7R_DC12.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 0.04 0 0)
 		)
 		(scale
 			(xyz 1 1 1)

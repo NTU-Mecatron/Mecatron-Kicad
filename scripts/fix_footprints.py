@@ -41,6 +41,7 @@ FIXES = {
     "CONN-XT90PB-M_Vertical": dict(plus="+", courtyard="expand"),
     "CONN_XT60-F_Vertical": dict(plus="+", courtyard="expand"),
     "CONN_XT60-M_Vertical": dict(plus="+", courtyard="expand"),
+    "RELAY-G8PM1AW7RDC12": dict(pin1="1", courtyard="expand"),   # pads renamed to the symbol's numbering first
 }   # JST B2B/B3B already print "+ -" on the silkscreen, so they are not listed.
 GRAPHIC_KEYS = ("fp_line", "fp_rect", "fp_circle", "fp_arc", "fp_poly", "fp_curve")
 XY = re.compile(r"\((start|end|center|mid|xy)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)")
