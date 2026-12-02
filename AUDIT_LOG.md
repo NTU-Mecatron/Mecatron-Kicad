@@ -128,3 +128,10 @@ Mecatron-PCB-Resources (user asked to delete):
 - Verified: re-ran audit -> 0 "reference visible" findings (22 footprints still have other findings); `kicad-cli fp export svg` renders all 42.
 - Not committed: submodule `ee-rules` shows as modified locally (checked out at fa98bbc, pin on main is 5164938) — intentionally left out of this commit.
 - Audit follow-up from user answers: (2) XT/JST connectors: the 4 flagged XT connectors have pads NAMED "+" and "-" but no silkscreen "+" text; asked user whether pad names count. (3) Passives (resistors, capacitors, …) do not need a pin-1 mark; rule text change proposed in Mecatron-EE-Rules PR #2.
+
+## 2026-12-02 — MR30/MR60 connector research (no footprints created yet)
+- User asked for MR30, MR60 (XT30 already exists) footprints + 3D models, vertical and horizontal, both genders. Scope confirmed: MR30 and MR60 only (8 footprints). Dimensions: search Amass datasheets and cite. 3D: "from well-known sources".
+- Sources used (read-only): Amass MR60PB-M spec (china-amass.net/uploads/MR60PB-M-SPEC1.pdf, ver 2026V0E), TME-hosted Amass MR30PB-FB spec (v1.2), china-amass.net MR30PW-M30 (2025V0) and MR60PW-M (2025V0) specs. PDFs downloaded only into the session scratchpad, rendered with PyMuPDF (installed in a scratchpad venv) and read as images. The MR30PB-M PDF URL returned a non-PDF file.
+- Datasheets found: MR60PB-M, MR30PB-FB, MR30PW-M30, MR60PW-M. NOT found yet: MR60PB-F, MR60PW-F, MR30PW-F datasheets (product pages exist for MR60-FB, MR30PW-F), MR30PB-M.
+- 3D models: SnapEDA, Ultra Librarian, GrabCAD need an account/login; no download attempted. Old MR30PB-FB/M STEP files are in git history (deleted in db3590b) and in the retired Mecatron-PCB-Resources repo.
+- Decision pending from user before any footprint file is written.
