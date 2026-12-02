@@ -8,6 +8,7 @@
 		(at 0 -0.5 0)
 		(unlocked yes)
 		(layer "F.SilkS")
+		(hide yes)
 		(uuid "cedabbd2-b601-4442-9f4f-3a2d7f042c03")
 		(effects
 			(font
