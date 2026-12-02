@@ -139,3 +139,8 @@ Mecatron-PCB-Resources (user asked to delete):
 
 ## 2026-12-02 — KiCad API enabled (user-approved)
 - Set `api.enable_server` false -> true in `%APPDATA%\kicad\10.0\kicad_common.json` (KiCad was not running). Backup: `kicad_common.json.bak-mecatron` next to it; restore by copying it back. No other settings touched.
+
+## 2026-12-02 — Installed skill i-have-adhd (user-requested, after review)
+- Reviewed ayghri/i-have-adhd v0.4.1 (MIT) via a web-fetch subagent: SKILL.md, INSTALL.md, hooks (always-on.mjs/.ps1/.sh, hooks.json), plugin/marketplace manifests, AGENTS.md, scripts. Findings: style-only rules; the SessionStart hook only reads a flag file + SKILL.md and prints to context; no network, no downloaded code, no permission bypass. Not read: extensions/*.ts, .opencode/ (not used by Claude Code).
+- Ran `claude plugin marketplace add ayghri/i-have-adhd` and `claude plugin install i-have-adhd@i-have-adhd` with the VS Code extension's bundled claude.exe (CLI not on PATH). Result: installed, scope user, enabled, v0.4.1. Modifies user-level Claude settings (marketplace + enabledPlugins).
+- Always-on flag file `~/.claude/.i-have-adhd-always` NOT created. Uninstall: `claude plugin uninstall i-have-adhd` then `claude plugin marketplace remove i-have-adhd`.
