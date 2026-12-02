@@ -91,3 +91,6 @@ Mecatron-PCB-Resources (user asked to delete):
 - Created `parts-db/parts.csv` (29 draft rows), `parts-db/README.md`, `scripts/validate_parts_db.py`; AGENTS.md updated. All rows `draft`: 29 warnings (SMD jlc_class unverified; THT sourcing missing), 0 errors.
 - Finding: several BOMs list footprints from `scottcjx-kicad-lib` (the old PCB-Resources library) — relevant to deleting that repo.
 - Not done: Basic/Extended lookup (no verified data source); `.kicad_dbl` KiCad DB-library wiring.
+
+## 2026-12-02 — Parts DB PR (user-approved)
+- Pushed `feat/parts-db`; opened PR #27 with base `docs/maintainer-docs` (stacked on #25). Not merged. Retarget to `main` after #25 merges.
