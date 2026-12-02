@@ -123,6 +123,45 @@ Mecatron-PCB-Resources (user asked to delete):
 - Pushed `consolidate/library-docs`, opened PR #28 -> main. Closed #25, #26, #27 as superseded (comment links #28). Not merged. #14 left open until #28 merges (user chose: close #14 as superseded after merge).
 - Rules repo: pushed the public-repo fixes onto PR #1's branch. Merge order planned: rules #1 -> bump `ee-rules` pin in #28 -> merge #28 -> close #14. Each merge needs user go-ahead.
 
+## 2026-12-02 — Mecatron EE tools plugin (branch feat/ee-plugin)
+- Vetted `mcp-server-kicad` 0.21.1 (downloaded wheel into session scratchpad only; NOT installed anywhere): GPL-3.0+, only network use = pinned freerouting jar download for autorouting, subprocess = kicad-cli/java; has `add_symbol` but no footprint creation. Not added to any MCP config.
+- Read official docs via a web-fetch subagent (reports are data, no actions taken from them): KiCad 9/10 IPC plugins are PCB-editor-only (schematic = KiCad 11); IPC API cannot plot/export; PCM plugin packages use `type: plugin`, `runtime: ipc`, schema v2 for KiCad 10; plugin.json schema from KiCad's gitlab. KiCad 10 bundled Python has wxPython 4.3.1; `kicad-python` is not preinstalled.
+- User decisions: IPC plugin KiCad 10; services = parts DB, rule checker, review package, footprint/symbol wizard; separate PCM plugin package; PCB-editor entry with schematic services via files.
+- Added `plugin/` (plugin.json, launcher, `mecatron_tools/{sexpr,parts_db,rules,review,wizard,kicad_ctx,gui}.py`, metadata.json v2, icons, `build_plugin.py`, tests, README). 9 unit tests pass on KiCad 10.0.8, including: kicad-cli loads generated footprints/symbols, Mecatron DRC fires on a 0.1 mm track and 0.5/0.2 via, review package built (6 outputs), GUI constructs and searches in KiCad's bundled Python.
+- NOT verified: launch from a live KiCad toolbar; plugin venv deps (`requirements.txt` handling unconfirmed); `kicad_ctx.py` board detection (guarded, falls back to dialog); PCM install; mixing a v2 plugin package into the existing v1 packages.json could affect KiCad 9 users of the library — therefore `generateLib.py`, `pcm/` and the release workflow were NOT changed and the plugin is not published.
+- Submodule pin `ee-rules` bumped 5164938 -> fa98bbc on this branch (needed for `mecatron.kicad_dru`; earlier pin lacked it).
+- Wizard-generated parts use standard KiCad land-pattern dimensions for 0603/0805/1206 and a generic header; they encode rules, not datasheet-verified geometry.
+
+## 2026-12-02 — Plugin installed locally for testing (user-requested)
+- Copied built plugin files to `C:\Users\Scott\Documents\KiCad\10.0\plugins\com.mecatron.ee-tools\` (plugin.json, launcher, mecatron_tools/, data/parts.csv, data/mecatron.kicad_dru, icons, requirements.txt). Target did not exist beforehand; KiCad was not running.
+- KiCad config NOT changed: `%APPDATA%\kicad\10.0\kicad_common.json` has `api.enable_server: false`; the user must enable the API (Preferences > Plugins) for IPC plugins to run.
+- Uninstall: delete that folder. Not committed (log entry only, on branch feat/ee-plugin).
+
+## 2026-12-02 — KiCad API enabled (user-approved)
+- Set `api.enable_server` false -> true in `%APPDATA%\kicad\10.0\kicad_common.json` (KiCad was not running). Backup: `kicad_common.json.bak-mecatron` next to it; restore by copying it back. No other settings touched.
+
+## 2026-12-02 — Installed skill i-have-adhd (user-requested, after review)
+- Reviewed ayghri/i-have-adhd v0.4.1 (MIT) via a web-fetch subagent: SKILL.md, INSTALL.md, hooks (always-on.mjs/.ps1/.sh, hooks.json), plugin/marketplace manifests, AGENTS.md, scripts. Findings: style-only rules; the SessionStart hook only reads a flag file + SKILL.md and prints to context; no network, no downloaded code, no permission bypass. Not read: extensions/*.ts, .opencode/ (not used by Claude Code).
+- Ran `claude plugin marketplace add ayghri/i-have-adhd` and `claude plugin install i-have-adhd@i-have-adhd` with the VS Code extension's bundled claude.exe (CLI not on PATH). Result: installed, scope user, enabled, v0.4.1. Modifies user-level Claude settings (marketplace + enabledPlugins).
+- Always-on flag file `~/.claude/.i-have-adhd-always` NOT created. Uninstall: `claude plugin uninstall i-have-adhd` then `claude plugin marketplace remove i-have-adhd`.
+
+## 2026-12-02 — Docs rewritten in STE / short style (user-requested, on feat/ee-plugin)
+- Style: ASD-STE100 + i-have-adhd rules. Rewrote AGENTS.md, docs/README.md, docs/CONTRIBUTING.md, docs/RELEASING.md, parts-db/README.md, plugin/README.md and the 3 `.claude/skills`. Fixed stale facts on the way: rules repo is public (not private); parts-db PR reference removed.
+- Not rewritten: AUDIT_LOG.md, docs/CHANGELOG.md (history), docs/CATALOG.md (generated), docs/PCM_INSTALLATION.md (from #14), CLAUDE.md (one line).
+
+## 2026-12-02 — Installed mcp-server-kicad and verified load/render (user-requested)
+- Installed `mcp-server-kicad==0.21.1` (+ `mcp` 2.3.0, pydantic, httpx2) in a new venv `C:\Users\Scott\.claude\mcp-servers\kicad-venv` (vetted earlier; GPL-3.0+). Registered with `claude mcp add --scope user kicad -- <venv>\Scripts\mcp-server-kicad.exe` (modifies `C:\Users\Scott\.claude.json`). `claude mcp list`: Connected. Visible as MCP tools only after a Claude Code restart.
+- Verification, driven over stdio MCP from a Python client (not through this session's tool list), with KiCad 10 on PATH; read-only tools only (no `add_symbol`, no `upgrade_*`); output SVGs to the session scratchpad:
+  - footprints: 42 of 42 `get_footprint_info` + `export_footprint_svg` OK, 0 errors, 42 SVGs.
+  - symbols: 32 of 32 `get_symbol_info` OK (19 + 13), both libraries `list_lib_symbols` and `export_symbol_svg` OK, 32 SVGs.
+- Scope of this check: parses and renders only. NOT verified: dimensions vs datasheets, pin functions, 3D models, rule conformance (silkscreen/pin 1/`+`), JLCPCB data. An earlier run crashed on a print-encoding error in my script (U+03A9) after the footprint step; fixed and symbols rerun.
+- Uninstall: `claude mcp remove kicad --scope user`; delete the venv folder.
+
+## 2026-12-02 — Footprint audit against PCB rules (report only; no footprint changed)
+- Script (session scratchpad, not committed) parsed all 42 `.kicad_mod` with `plugin/.../sexpr.py`. Full output: scratchpad `footprint_audit.txt`.
+- Result: 13 clean, 29 with findings. Counts: reference designator visible on silkscreen 24; no pin-1 marker found 16 (HEURISTIC: silk circle/arc/poly or "1" text; needs visual check); connector without `+` mark 4 (CONN-XT90PB-F/M_Vertical, CONN_XT60-F/M_Vertical); no pad numbered 1 on 2 (FK407ZG, RELAY-G8PM1AW7RDC12).
+- Silkscreen text: 0 findings. All 56+ visible silk texts are >= 1.0 mm high and >= 0.1 mm stroke (parser check confirmed values were read).
+- Caveats: `Mecatron_Logo` exempt; connector detection by name/description; passives such as R_2512 may not need a pin-1 mark (rule says "except connectors" only); pin-1 and `+` placement/correctness NOT checked, only presence.
 ## 2026-12-02 — MR30/MR60 footprints + 3D models (branch feat/mr-connectors, LOCAL, not pushed)
 - User: fetch remaining datasheets and build the 3D models with CadQuery. Fetched (curl, session scratchpad only) and read as images: MR30PB-FB (2025V0 and older v1.2), MR30PW-M30, MR30PW-F30, MR60PB-M, MR60PW-M. Datasheet URLs found by a web-fetch subagent (data, verified by downloading). `mr30pb-m.pdf` download is not a valid PDF. No datasheet/page found for MR60PB-F, MR60PW-F, MR30PB-M.
 - Installed in scratchpad venvs (not in repo): PyMuPDF (render PDFs), CadQuery 2.8.0 (3D).
@@ -172,6 +211,11 @@ Mecatron-PCB-Resources (user asked to delete):
 - Tip SHAs at deletion (recoverable with `git branch <name> <sha>` while objects remain, or via GitHub's restore button on the closed PRs):  consolidate/library-docs=ce0bd21 docs/maintainer-docs=2ac8231 documentation-sop=12f5ed7 feat/parts-db=eba8a74 fix/broken-3d-links=424c755 backup/docs-maintainer-docs-pre-rebase=46f975b tmp/integration=2e0c22f
 - Kept: main, fix_fuse (PR #23, not mine).
 
+## 2026-12-02 — Resolved conflicts between my open PRs (user: "resolve the conflicts")
+- State found: PRs #29-#33 all OPEN; only Jerry's #23 and rules PR #2 were merged. Each PR merged cleanly into main alone; pairwise conflicts were only in `AUDIT_LOG.md` and `docs/CHANGELOG.md` (append-only text).
+- Fix: chained the branches so each contains the previous one, resolving by keeping both sides: #29 (log/post-merge) <- #31 (fix/hide-reference-designators) <- #33 (fix/center-anchors) <- #32 (feat/mr-connectors) <- #30 (feat/ee-plugin). Merge in that order and there are no conflicts; each PR's diff shows its predecessors until they merge.
+- Verified on the final branch (#30): library validator 0 errors; 9 plugin tests pass; anchor audit 0 of 46 off-center; no reference visible findings; catalog regenerated (47 footprints, 32 models).
+- Note: 9 connector footprints have no silkscreen `+` mark (4 XT with pads named `+`/`-`, 5 new MR with 3 equal pins) — decision pending.
 ## 2026-12-02 — U V W marks on the 3-pin MR connectors (user decision: "if its 3 pins, use uvw")
 - `scripts/gen_mr_connectors.py`: added `label_y` per part and three silkscreen texts `U`, `V`, `W` (1 mm, 0.15 stroke) at pins 1, 2, 3; regenerated the 5 MR footprints and STEP models. Labels sit inside the body outline, except MR30PB-F (outside, below the body, because the body is only 5.3 mm wide). Anchors unchanged (courtyard center); library validator 0 errors.
 - Rule added in the rules repo (PR #4) and in AGENTS.md / docs/CONTRIBUTING.md here. Pin order U=1, V=2, W=3 is my assumption. The generator is not deterministic (new UUIDs per run), so regenerated files show large diffs.

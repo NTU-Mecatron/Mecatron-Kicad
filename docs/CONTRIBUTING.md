@@ -1,45 +1,48 @@
-# Contributing to the library
+# Contributing
 
-Follows the org rules in [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules) (`ee-rules/rules/`): branch → PR → review; no direct pushes to `main`.
+Follow the org rules in [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules) (`ee-rules/rules/`). Use a branch. Open a PR. Get a review. Do not push to `main`.
 
-## Layout
-| Path | Contents |
-|---|---|
-| `footprints/mecatron-lib.pretty/` | one `.kicad_mod` per footprint |
-| `symbols/*.kicad_sym` | symbol libraries (`mecatron-common1/2`) |
-| `3dmodels/<Group>.3dshapes/` | STEP/STP models, grouped by part family |
-| `docs/CATALOG.md` | **generated** list of everything above |
-
-## Getting the repo
+## Get the repo
 ```
 git clone --recurse-submodules https://github.com/NTU-Mecatron/Mecatron-Kicad.git
-# already cloned?  git submodule update --init
+git submodule update --init   # if you cloned without submodules
 ```
-`ee-rules/` is the private [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules) repo; people outside the org cannot fetch it and can ignore it (the library works without it).
 
-## Tooling
-- KiCad 10 (matches the newest files; `kicad-cli` is used by `scripts/validate_library.py`).
-- Python 3.11+ (stdlib only).
+## Layout
+| Path | Content |
+|---|---|
+| `footprints/mecatron-lib.pretty/` | One `.kicad_mod` per footprint |
+| `symbols/*.kicad_sym` | Symbol libraries (`mecatron-common1`, `mecatron-common2`) |
+| `3dmodels/<Group>.3dshapes/` | STEP/STP models, one folder per part family |
+| `docs/CATALOG.md` | Generated list. Do not edit by hand |
 
-## Adding or changing a footprint
-1. Branch from `main` (`feat/<part>` or `fix/<part>`).
-2. Edit in KiCad's Footprint Editor, saving into `mecatron-lib.pretty`.
-3. Name it following the existing pattern (observed, not formally ratified):
-   `CONN_<series>-<F|M>_<Vertical|Horizontal>`, `FUSE-…`, `IC-<partno>`, `RELAY-…`, `SWITCH-…`, `CUS-…` for custom boards. Keep names filesystem-safe.
-4. Fill in **Description** and **Keywords/tags**.
-5. Add the 3D model under `3dmodels/<Group>.3dshapes/` and reference it as
-   `${KICAD9_3RD_PARTY}/3dmodels/mecatron-kicad-lib/<Group>.3dshapes/<file>` (the form used by 27 of the current footprints).
-   Do **not** use absolute paths (`/Users/...`) or `${KICAD8_3DMODEL_DIR}`-style stock paths for Mecatron parts.
-6. Pad numbering must match the symbol's pin numbers.
-6a. Follow the org PCB aesthetics ([Mecatron-EE-Rules `rules/04-pcb.md`](https://github.com/NTU-Mecatron/Mecatron-EE-Rules)): silkscreen text >= 1 mm height and >= 0.1 mm stroke; reference designator hidden on silkscreen; pin 1 marked unless the part is a connector; connectors mark `+` at the positive pin(s).
-6b. SMD parts: smallest size 0603; add the part to `parts-db/` (LCSC number, Basic preferred). THT parts: add supplier and link.
-7. Run `python -I scripts/validate_library.py` and `python -I scripts/generate_catalog.py`; commit both the part and the regenerated catalog.
-8. Add a line to `docs/CHANGELOG.md` under `[Unreleased]`.
-9. Open a PR on a branch (never `main`). Include everything a reviewer needs without opening KiCad: an SVG/PNG render of the footprint (`kicad-cli fp export svg`), the 3D view, and the validator output.
+## Tools
+- KiCad 10. `scripts/validate_library.py` uses `kicad-cli`.
+- Python 3.11 or later. Use the standard library only.
 
-## Adding a symbol
-Add it to `symbols/mecatron-common1.kicad_sym` or `…common2.kicad_sym`, set `Footprint` to `mecatron-lib:<footprint name>`, fill in `Description`, then run the same two scripts.
+## Add or change a footprint
+1. Create a branch from `main`. Name it `feat/<part>` or `fix/<part>`.
+2. Edit the footprint in the KiCad Footprint Editor. Save it in `mecatron-lib.pretty`.
+3. Name it like the existing footprints. Keep the name safe for file systems. Patterns in use: `CONN_<series>-<F|M>_<Vertical|Horizontal>`, `FUSE-…`, `IC-<partno>`, `RELAY-…`, `SWITCH-…`, `CUS-…` (custom boards). The maintainers did not approve these patterns formally.
+4. Fill in the description and the keywords.
+5. Put the 3D model in `3dmodels/<Group>.3dshapes/`. Reference it as `${KICAD9_3RD_PARTY}/3dmodels/mecatron-kicad-lib/<Group>.3dshapes/<file>`. Do not use absolute paths. Do not use stock paths such as `${KICAD8_3DMODEL_DIR}`.
+6. Make the pad numbers match the symbol pin numbers.
+7. Follow the PCB rules in `ee-rules/rules/04-pcb.md`:
+   - Silkscreen text: 1 mm high or more, stroke 0.1 mm or more.
+   - Hide the reference designator on the silkscreen.
+   - Mark pin 1. Exception: connectors.
+   - Mark `+` at the positive pin of a connector.
+8. SMD parts: the smallest size is 0603. Add the part to `parts-db/` with an LCSC number. Use Basic parts when possible. THT parts: add a supplier and a link.
+9. Run `python -I scripts/validate_library.py` and `python -I scripts/generate_catalog.py`. Commit the part and the new catalog.
+10. Add one line to `docs/CHANGELOG.md` under `[Unreleased]`.
+11. Open a PR. A reviewer must work without KiCad. Add a render of the footprint (`kicad-cli fp export svg`), the 3D view and the validator output.
+
+## Add a symbol
+1. Add it to `symbols/mecatron-common1.kicad_sym` or `symbols/mecatron-common2.kicad_sym`.
+2. Set `Footprint` to `mecatron-lib:<footprint name>`.
+3. Fill in `Description`.
+4. Run the two scripts from step 9 above.
 
 ## Do not
-- Run `kicad-cli fp upgrade` on the whole library as a drive-by — it rewrites every file (mixed format versions are currently tolerated). Do it as its own PR.
+- Run `kicad-cli fp upgrade` on the whole library in a normal PR. It rewrites every file. Use a separate PR.
 - Commit KiCad lock files (`~*.lck`) or backups.

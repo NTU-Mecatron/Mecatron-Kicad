@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Changed: reference designators are now hidden on the silkscreen in 24 footprints (org PCB rule). No pad, outline or 3D change.
 - Docs: PCM install guide, contributing/release guides, generated component catalog, AGENTS.md/CLAUDE.md, `.claude/` skills, audit log.
 - Added `parts-db/` (frequently used parts, rule validator) and `scripts/` (library validator, catalog generator).
+- Added `plugin/`: Mecatron EE tools KiCad IPC plugin (parts DB, rule checks, review package, new-part wizard) — unpublished, not yet verified in a live KiCad.
 - Added org rules as the `ee-rules/` submodule (Mecatron-EE-Rules).
 - Fixed: broken 3D model links on `CONN_JST_XH_B3B-XH-AM_1x03_P2.50mm_Vertical` and `RELAY-G8PM1AW7RDC12`.
 - Removed: `docs/SOP.md` (moved to Mecatron-EE-Rules), `component-directory/` (replaced by `parts-db/`), `custom-components/` source projects, 5 unreferenced 3D models (MR30PB-FB/M, ATO/MiniBlade/NanoLite fuses) — all recoverable from git history; placeholder docs/HDK, docs/SDK, docs/datasheets index files and `test.txt`.
