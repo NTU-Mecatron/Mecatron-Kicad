@@ -122,3 +122,9 @@ Mecatron-PCB-Resources (user asked to delete):
 ## 2026-12-02 — Combined PR opened; superseded PRs closed
 - Pushed `consolidate/library-docs`, opened PR #28 -> main. Closed #25, #26, #27 as superseded (comment links #28). Not merged. #14 left open until #28 merges (user chose: close #14 as superseded after merge).
 - Rules repo: pushed the public-repo fixes onto PR #1's branch. Merge order planned: rules #1 -> bump `ee-rules` pin in #28 -> merge #28 -> close #14. Each merge needs user go-ahead.
+
+## 2026-12-02 — Hide reference designators (user decision: no visible refs) — branch fix/hide-reference-designators
+- User: does not want visible reference designators on footprints. Added `(hide yes)` to the `Reference` property of the 24 footprints flagged by the audit (text edit, 1 line each; no other change). Line endings preserved.
+- Verified: re-ran audit -> 0 "reference visible" findings (22 footprints still have other findings); `kicad-cli fp export svg` renders all 42.
+- Not committed: submodule `ee-rules` shows as modified locally (checked out at fa98bbc, pin on main is 5164938) — intentionally left out of this commit.
+- Audit follow-up from user answers: (2) XT/JST connectors: the 4 flagged XT connectors have pads NAMED "+" and "-" but no silkscreen "+" text; asked user whether pad names count. (3) Passives (resistors, capacitors, …) do not need a pin-1 mark; rule text change proposed in Mecatron-EE-Rules PR #2.
