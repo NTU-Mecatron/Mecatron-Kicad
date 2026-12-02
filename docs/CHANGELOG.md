@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 > "its base commit on `main` + a `metadata.json` bump". Tags v1.0.3 never existed.
 
 ## [Unreleased]
+- Changed: symbol `Conn_UVW` pin names `Pin_1..3` are now `U`, `V`, `W`; its footprint filter now also matches `mecatron-lib:CONN_MR*`. Pin numbers (`u`, `v`, `w`) are unchanged.
+- Added (draft, not reviewed in a live KiCad): 5 Amass connector footprints with simple 3D models: `CONN_MR30PB-F_Vertical`, `CONN_MR30PW-M_Horizontal`, `CONN_MR30PW-F_Horizontal`, `CONN_MR60PB-M_Vertical`, `CONN_MR60PW-M_Horizontal`. Generator: `scripts/gen_mr_connectors.py`. Pins are marked U, V, W on the silkscreen; pads are named `u`, `v`, `w` to match the symbol `Conn_UVW`.
 - Changed (breaking for placed parts): moved the anchor (origin) of 21 footprints to the center of the courtyard (org rule). Pads and 3D models keep their shape; their position relative to the origin changes. Boards that update these footprints see them shift by up to ~10 mm. Script: `scripts/recenter_footprints.py`.
 - Changed: reference designators are now hidden on the silkscreen in 24 footprints (org PCB rule). No pad, outline or 3D change.
 - Docs: PCM install guide, contributing/release guides, generated component catalog, AGENTS.md/CLAUDE.md, `.claude/` skills, audit log.
