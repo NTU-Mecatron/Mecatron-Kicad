@@ -8,8 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 > "its base commit on `main` + a `metadata.json` bump". Tags v1.0.3 never existed.
 
 ## [Unreleased]
-- Docs: library docs, contributing/release guides, generated component catalog, AGENTS.md, validation script.
-- Open PRs not yet merged: #23 (fix BUTR_0850 fuse silkscreen), #14 (PCM install guide + SOP).
+- Docs: PCM install guide, contributing/release guides, generated component catalog, AGENTS.md/CLAUDE.md, `.claude/` skills, audit log.
+- Added `parts-db/` (frequently used parts, rule validator) and `scripts/` (library validator, catalog generator).
+- Added org rules as the `ee-rules/` submodule (Mecatron-EE-Rules).
+- Fixed: broken 3D model links on `CONN_JST_XH_B3B-XH-AM_1x03_P2.50mm_Vertical` and `RELAY-G8PM1AW7RDC12`.
+- Removed: `docs/SOP.md` (moved to Mecatron-EE-Rules), `component-directory/` (replaced by `parts-db/`), `custom-components/` source projects, 5 unreferenced 3D models (MR30PB-FB/M, ATO/MiniBlade/NanoLite fuses) — all recoverable from git history; placeholder docs/HDK, docs/SDK, docs/datasheets index files and `test.txt`.
+- Open elsewhere: #23 (fix BUTR_0850 fuse silkscreen).
 
 ## [v1.1.5] - 2026-10-19
 - Docs: README update (PR #24). No library content change.

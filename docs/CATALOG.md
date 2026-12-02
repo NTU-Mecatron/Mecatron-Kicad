@@ -11,7 +11,7 @@
 | `CONN-XT90PB-F_Vertical` | Connector XT90 Vertical PCB Female | through_hole | `Conn.3dshapes/Conn_XT90PB-F_Vert.stp` | ok |
 | `CONN-XT90PB-M_Vertical` | Connector XT90 Vertical PCB Female | through_hole | `Conn.3dshapes/Conn_XT90PB-M_Vert.stp` | ok |
 | `CONN_JST_XH_B2B-XH-AM_1x02_P2.50mm_Vertical` | JST XH series connector, B2B-XH-AM, with boss (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf), generated with kicad-footprint-generator | through_hole | `Conn.3dshapes/Conn_JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step` | ok |
-| `CONN_JST_XH_B3B-XH-AM_1x03_P2.50mm_Vertical` | JST XH series connector, B3B-XH-AM, with boss (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf), generated with kicad-footprint-generator | through_hole | `JST.3dshapes/JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step` | MISSING |
+| `CONN_JST_XH_B3B-XH-AM_1x03_P2.50mm_Vertical` | JST XH series connector, B3B-XH-AM, with boss (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf), generated with kicad-footprint-generator | through_hole | `Conn.3dshapes/Conn_JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step` | ok |
 | `CONN_XT30PW-F_Horizontal` | Connector XT30 Horizontal PCB Female, https://www.tme.eu/Document/f383737e340bfdab1f665284174b4ea2/XT30PW-F.pdf | through_hole | `Conn.3dshapes/Conn_XT30PW-F_Hori.step` | ok |
 | `CONN_XT30PW-M_Horizontal` | Connector XT30 Horizontal PCB Male, https://www.tme.eu/en/Document/ce4077e36b79046da520ca73227e15de/XT30PW%20SPEC.pdf | through_hole | `Conn.3dshapes/Conn_XT30PW-M_Hori.step` | ok |
 | `CONN_XT30U-F_Vertical` | Connector XT30 Vertical Cable Female, https://www.tme.eu/en/Document/3cbfa5cfa544d79584972dd5234a409e/XT30U%20SPEC.pdf | through_hole | `Conn.3dshapes/Conn_XT30UPB-F_Vert.step` | ok |
@@ -51,7 +51,7 @@
 | `Lipo_Charge` | 5V 2A DC-DC Lipo Charge Discharge Module | smd | — | none |
 | `Mecatron_Logo` |  | board_only exclude_from_pos_files exclude_from_bom | — | none |
 | `R_2512_6332Metric` | Resistor SMD 2512 (6332 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator | smd | `${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step` | external path |
-| `RELAY-G8PM1AW7RDC12` | 12V 60A Automotive Relay | through_hole | `Relay.3dshapes/Relay-G8PM1AW7RDC12.step` | MISSING |
+| `RELAY-G8PM1AW7RDC12` | 12V 60A Automotive Relay | through_hole | `Relay.3dshapes/G8PM-1AW7R_DC12.step` | ok |
 | `SWITCH-TS-1088` | 12V 50mA SMD Physical Switch | smd | `Switches.3dshapes/TS-1088-AR02016.step` | ok |
 | `Teensy40` |  | through_hole | `/Users/s/Downloads/Teensy_4.0/Teensy_4.0_Assembly.STEP` | external path |
 
@@ -97,14 +97,12 @@
 | `RZ7889` |  | `Package_SO:SOP-8_3.9x4.9mm_P1.27mm` | https://www.lcsc.com/datasheet/C22462543.pdf?spm=wm.fly.bg.5.pdf&lcsc_vid=FQMIUAJSQlVbAgBSEVZWAVdeElVaXgdSQlgIVlxWRVAxVlNeRVJZXl1VQ1VXUDsOAxUeFF5JWBYZEEoKFBINSQcJGk4NBhADEA4cHktXQ1JYSQwSGg0%3D |
 | `TPS5460 康威科技` | TPS5460 康威科技 | `scottcjx-kicad-lib:TPS54560 KangWeiTech` |  |
 
-## 3D models (32 files)
+## 3D models (27 files)
 
 | File | Referenced by a footprint |
 |---|---|
 | `Conn.3dshapes/Conn_JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step` | yes |
-| `Conn.3dshapes/Conn_JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step` | NO (orphan) |
-| `Conn.3dshapes/Conn_MR30PB-FB.step` | NO (orphan) |
-| `Conn.3dshapes/Conn_MR30PB-M.step` | NO (orphan) |
+| `Conn.3dshapes/Conn_JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step` | yes |
 | `Conn.3dshapes/Conn_XT30PW-F_Hori.step` | yes |
 | `Conn.3dshapes/Conn_XT30PW-M_Hori.step` | yes |
 | `Conn.3dshapes/Conn_XT30UPB-F_Vert.step` | yes |
@@ -121,15 +119,12 @@
 | `ESP32.3dshapes/ESP32-S3-DevKitC-Original.step` | yes |
 | `ESP32.3dshapes/ESP32-S3-DevKitC.step` | yes |
 | `ESP32.3dshapes/ESP32-S3-SuperMini.step` | yes |
-| `Fuses.3dshapes/ATO_ATC-Fuse.step` | NO (orphan) |
 | `Fuses.3dshapes/BUTR_0850.step` | yes |
 | `Fuses.3dshapes/MCCQ-121-ATO.step` | yes |
 | `Fuses.3dshapes/MCCQ-122-MiniBlade.step` | yes |
-| `Fuses.3dshapes/MiniBlade-Fuse.step` | NO (orphan) |
-| `Fuses.3dshapes/NanoLittefuse-Fuse.step` | NO (orphan) |
 | `IC.3dshapes/3S_HOLDER.stp` | yes |
 | `IC.3dshapes/4S_HOLDER.stp` | yes |
 | `IC.3dshapes/IC-LM74502.step` | yes |
 | `IC.3dshapes/IC-SN74LVC1G17.step` | yes |
-| `Relay.3dshapes/G8PM-1AW7R_DC12.step` | NO (orphan) |
+| `Relay.3dshapes/G8PM-1AW7R_DC12.step` | yes |
 | `Switches.3dshapes/TS-1088-AR02016.step` | yes |

@@ -2,7 +2,7 @@
 https://ntu-mecatron.github.io/Mecatron-Kicad/pcm/repository.json
 This repository contains a KiCad PCM library for Mecatron's custom KiCad footprints, and their attached symbols and 3d-Models.
 
-In addition, the SOP for Mecatron's CI/CD review process, common parts and their part numbers associated to JLCPCB
+The org-wide EE rules (file structure, schematics, PCB, components, review) live in [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules), included here as the `ee-rules/` submodule. Frequently used parts and their JLCPCB part numbers are in [`parts-db/`](../parts-db/README.md).
 
 
 ## Installation
@@ -21,7 +21,7 @@ See [Installation Guide](PCM_INSTALLATION.md) for installing this library via Ki
 - `dist/` -- Generated release packages
 
 ## Documentation
-- Org-wide EE rules: [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules) (supersedes the SOP once adopted); included here as the `ee-rules/` submodule
+- Org-wide EE rules: [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules), included here as the `ee-rules/` submodule
 - [Component catalog](CATALOG.md) (generated)
 - [Contributing](CONTRIBUTING.md) · [Releasing](RELEASING.md) · [Changelog](CHANGELOG.md)
 - AI agents / future maintainers: see [`AGENTS.md`](../AGENTS.md) and the [audit log](../AUDIT_LOG.md)

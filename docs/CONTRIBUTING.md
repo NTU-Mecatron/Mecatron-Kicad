@@ -1,6 +1,6 @@
 # Contributing to the library
 
-Follows the review rules in the SOP (branch → PR → review; no direct pushes to `main`).
+Follows the org rules in [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules) (`ee-rules/rules/`): branch → PR → review; no direct pushes to `main`.
 
 ## Layout
 | Path | Contents |
@@ -8,7 +8,6 @@ Follows the review rules in the SOP (branch → PR → review; no direct pushes 
 | `footprints/mecatron-lib.pretty/` | one `.kicad_mod` per footprint |
 | `symbols/*.kicad_sym` | symbol libraries (`mecatron-common1/2`) |
 | `3dmodels/<Group>.3dshapes/` | STEP/STP models, grouped by part family |
-| `custom-components/` | source KiCad projects used to design custom parts (not shipped in the PCM zip) |
 | `docs/CATALOG.md` | **generated** list of everything above |
 
 ## Getting the repo

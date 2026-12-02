@@ -109,3 +109,12 @@ Mecatron-PCB-Resources (user asked to delete):
 
 ## 2026-12-02 — Parts DB PR (user-approved)
 - Pushed `feat/parts-db`; opened PR #27 with base `docs/maintainer-docs` (stacked on #25). Not merged. Retarget to `main` after #25 merges.
+
+## 2026-12-02 — Consolidation (branch consolidate/library-docs)
+- User chose: one combined PR per repo; merge into main (ask before each merge); close #14 as superseded after merge; remove SOP + component-directory, lck files, orphan 3D models, custom-components.
+- Built from `origin/docs/maintainer-docs` + merge of `origin/feat/parts-db` (#27) + merge of `origin/fix/broken-3d-links` (#26). One conflict (AUDIT_LOG.md), resolved by keeping both sides.
+- Removed (git rm): `docs/SOP.md`, `component-directory/`, `custom-components/` (IP5306 + TPS5460 source projects), 5 now-unreferenced 3D models (Conn_MR30PB-FB/M, ATO_ATC-Fuse, MiniBlade-Fuse, NanoLittefuse-Fuse). Earlier count of 8 orphans fell to 5 after the JST B3B and relay links were fixed.
+- UNLOGGED EARLIER SIDE EFFECT, recorded now: the two tracked KiCad lock files (`custom-components/*/~*.lck`) vanished from the working tree when KiCad released them, so my `git add -A` for the docs commit recorded their deletion. Intentional end state anyway; `.gitignore` now ignores `~*.lck`.
+- Docs fixed to remove SOP / custom-components / lck references; CHANGELOG [Unreleased] rewritten; catalog regenerated (42 footprints, 27 models).
+- Checks: library validator 0 errors / 29 warnings (missing descriptions, mixed variables, absolute paths in ESP32-C3-MINI-1 + Teensy40, stock-model variables — not errors, unfixed); parts-db validator 0 errors / 29 warnings (draft rows).
+- Submodule `ee-rules/` still pinned to rules @5164938; bump after Mecatron-EE-Rules PR #1 merges.
