@@ -136,3 +136,6 @@ Mecatron-PCB-Resources (user asked to delete):
 - Copied built plugin files to `C:\Users\Scott\Documents\KiCad\10.0\plugins\com.mecatron.ee-tools\` (plugin.json, launcher, mecatron_tools/, data/parts.csv, data/mecatron.kicad_dru, icons, requirements.txt). Target did not exist beforehand; KiCad was not running.
 - KiCad config NOT changed: `%APPDATA%\kicad\10.0\kicad_common.json` has `api.enable_server: false`; the user must enable the API (Preferences > Plugins) for IPC plugins to run.
 - Uninstall: delete that folder. Not committed (log entry only, on branch feat/ee-plugin).
+
+## 2026-12-02 — KiCad API enabled (user-approved)
+- Set `api.enable_server` false -> true in `%APPDATA%\kicad\10.0\kicad_common.json` (KiCad was not running). Backup: `kicad_common.json.bak-mecatron` next to it; restore by copying it back. No other settings touched.
