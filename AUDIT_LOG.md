@@ -75,3 +75,12 @@ Survey (read-only `gh api` tree listing of all 184 NTU-Mecatron repos; script in
 - `Mecatron-PCB-Resources` appears to be an older home of the custom-components projects; relationship to this library unknown.
 - Project-local lib tables (`fp-lib-table`/`sym-lib-table`) found in 5 repos (uav-pdu, ideal-diode, HV/LV-PDU): none reference "mecatron". This does NOT show whether designs use Mecatron parts (PCM libs register globally); that needs a scan of `mecatron-lib:` references inside .kicad_sch/.kicad_pcb — not done.
 - No repo is archived or flagged as a template.
+
+## 2026-12-02 — Org rules supplied by user (to be placed in the rules repo) and Mecatron-PCB-Resources
+Rules given verbatim in intent:
+- Component selection: THT parts are always hand-soldered; exempt from JLCPCB availability rules but MUST carry sourcing details (Taobao, Element14, Cytron, Shopee, etc.). SMD parts are always PCBA. Always prioritise JLCPCB Basic parts where possible. Smallest SMD size allowed: 0603.
+- Pushing: all repos push to a branch for review; every PR / outward-facing change must include everything needed for review without opening KiCad: schematic plot, PCB renders, BOM.
+- User: ignore the org repos found in the survey (all come from the same base template).
+Mecatron-PCB-Resources (user asked to delete):
+- Inspected read-only first: 0 open issues, 0 forks, 3 branches (main, esp32-s3-c3-footprint, scott-24mar), 2 merged PRs, 7 MB. It is the predecessor of this library (`scottcjx-kicad-lib`). Files absent by name from this repo are almost all pre-rename copies (AMASS_* -> CONN_*, JST/TS-1088/G8PM renames); not renamed-equivalents verified: Amass_MR30PB-FB/M.step (exist here as Conn_MR30PB-*.step, currently unreferenced), IP5306/TPS54560 STEP+footprints (live in custom-components here), `scottcjx-common-parts.kicad_sym` / `scottcjx-kicad-lib.kicad_sym` (symbol content not diffed against mecatron-common1/2).
+- NOT deleted: the gh token has scopes gist, read:org, repo, workflow — no `delete_repo`, and the session cannot run the interactive auth flow. No workaround attempted.
