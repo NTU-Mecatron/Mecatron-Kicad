@@ -118,3 +118,7 @@ Mecatron-PCB-Resources (user asked to delete):
 - Docs fixed to remove SOP / custom-components / lck references; CHANGELOG [Unreleased] rewritten; catalog regenerated (42 footprints, 27 models).
 - Checks: library validator 0 errors / 29 warnings (missing descriptions, mixed variables, absolute paths in ESP32-C3-MINI-1 + Teensy40, stock-model variables — not errors, unfixed); parts-db validator 0 errors / 29 warnings (draft rows).
 - Submodule `ee-rules/` still pinned to rules @5164938; bump after Mecatron-EE-Rules PR #1 merges.
+
+## 2026-12-02 — Combined PR opened; superseded PRs closed
+- Pushed `consolidate/library-docs`, opened PR #28 -> main. Closed #25, #26, #27 as superseded (comment links #28). Not merged. #14 left open until #28 merges (user chose: close #14 as superseded after merge).
+- Rules repo: pushed the public-repo fixes onto PR #1's branch. Merge order planned: rules #1 -> bump `ee-rules` pin in #28 -> merge #28 -> close #14. Each merge needs user go-ahead.
