@@ -23,25 +23,25 @@ PARTS = {
     "MR30PB-F_Vertical": dict(
         src="MR30PB-F spec 2025V0 (china-amass.net/uploads/125.MR30PB-FB-SPEC-2025V0.pdf)",
         gender="F", pitch=3.5, hole=1.80, body=(12.30, 5.30, 12.40), body_y=(-2.65, 2.65), color=(0.95, 0.75, 0.1),
-        extra=[], descr="Amass MR30PB-F 3-pin female, vertical, PCB"),
+        extra=[], label_y=3.4, descr="Amass MR30PB-F 3-pin female, vertical, PCB"),
     "MR60PB-M_Vertical": dict(
         src="MR60PB-M spec 2026V0E (china-amass.net/uploads/MR60PB-M-SPEC1.pdf)",
         gender="M", pitch=5.5, hole=3.20, body=(20.20, 9.80, 16.90), body_y=(-4.90, 4.90), color=(0.95, 0.75, 0.1),
-        extra=[], descr="Amass MR60PB-M 3-pin male, vertical, PCB"),
+        extra=[], label_y=3.56, descr="Amass MR60PB-M 3-pin male, vertical, PCB"),
     "MR30PW-M_Horizontal": dict(
         src="MR30PW-M30 spec 2025V0 (china-amass.net/uploads/29.MR30PW-M30-SPEC-2025V0.pdf)",
         gender="M", pitch=3.5, hole=1.80, body=(15.30, 13.95, 7.90), body_y=(-16.95, -3.0), color=(0.95, 0.75, 0.1),
-        extra=[("round", 3.5 - 6.5, -10.0, 1.10), ("round", 3.5 + 6.5, -10.0, 1.10)],
+        extra=[("round", 3.5 - 6.5, -10.0, 1.10), ("round", 3.5 + 6.5, -10.0, 1.10)], label_y=-4.5,
         descr="Amass MR30PW-M30 3-pin male, horizontal (right angle), PCB"),
     "MR30PW-F_Horizontal": dict(
         src="MR30PW-F30 spec 2025V0 (china-amass.net/uploads/29.MR30PW-F30-SPEC-2025V0.pdf)",
         gender="F", pitch=3.5, hole=1.80, body=(15.30, 14.90, 7.90), body_y=(-17.90, -3.0), color=(0.95, 0.75, 0.1),
-        extra=[("round", 3.5 - 6.5, -5.0, 1.10), ("round", 3.5 + 6.5, -5.0, 1.10)],
+        extra=[("round", 3.5 - 6.5, -5.0, 1.10), ("round", 3.5 + 6.5, -5.0, 1.10)], label_y=-4.5,
         descr="Amass MR30PW-F30 3-pin female, horizontal (right angle), PCB"),
     "MR60PW-M_Horizontal": dict(
         src="MR60PW-M spec 2025V0 (china-amass.net/uploads/131.MR60PW-M-SPEC-2025V0.pdf)",
         gender="M", pitch=5.5, hole=2.90, body=(19.20, 19.50, 11.95), body_y=(3.0, 22.5), color=(0.15, 0.15, 0.15),
-        extra=[("slot", 5.5 - 8.55, 6.0, 0.80, 1.90), ("slot", 5.5 + 8.55, 6.0, 0.80, 1.90)],
+        extra=[("slot", 5.5 - 8.55, 6.0, 0.80, 1.90), ("slot", 5.5 + 8.55, 6.0, 0.80, 1.90)], label_y=4.5,
         descr="Amass MR60PW-M 3-pin male, horizontal (right angle), PCB"),
 }
 DRILL_ADD = 0.05   # datasheet gives +0.10/0 on hole diameters; drill = nominal + 0.05
@@ -130,6 +130,8 @@ def footprint(n, p):
             out.append(f'\t(pad "" thru_hole circle (at {X(e[1]):g} {Y(e[2]):g}) (size {pw:g} {pl:g}) (drill {dw:g}) (layers "*.Cu" "*.Mask") (uuid "{U()}"))')
         else:
             out.append(f'\t(pad "" thru_hole oval (at {X(e[1]):g} {Y(e[2]):g}) (size {pw:g} {pl:g}) (drill oval {dw:g} {dl:g}) (layers "*.Cu" "*.Mask") (uuid "{U()}"))')
+    for i, letter in enumerate("UVW"):   # 3 equal pins: U V W silkscreen marks (org rule 04-5)
+        out.append(f'\t(fp_text user "{letter}" (at {X(i * pitch):g} {Y(p["label_y"]):g}) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))) (uuid "{U()}"))')
     for layer, w in (("F.SilkS", 0.12), ("F.Fab", 0.1)):
         out.append(f'\t(fp_rect (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) (stroke (width {w}) (type default)) (fill no) (layer "{layer}") (uuid "{U()}"))')
     out.append(f'\t(fp_rect (start {X(cx0) - MARGIN:g} {Y(cy0) - MARGIN:g}) (end {X(cx1) + MARGIN:g} {Y(cy1) + MARGIN:g}) (stroke (width 0.05) (type default)) (fill no) (layer "F.CrtYd") (uuid "{U()}"))')
