@@ -99,6 +99,8 @@ def main():
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--model-y-sign", type=int, default=-1)
     ap.add_argument("--dir", default=None, help="footprint folder (default: the library)")
+    ap.add_argument("--at", nargs=2, type=float, metavar=("X", "Y"),
+                    help="use this point (current coordinates) as the new origin instead of the courtyard centre")
     a = ap.parse_args()
     for n in a.names:
         p = Path(a.dir or FP_DIR) / f"{n}.kicad_mod"
@@ -106,6 +108,8 @@ def main():
         nl = "\r\n" if "\r\n" in raw else "\n"
         t = raw.replace("\r\n", "\n")
         c, src = centre(t)
+        if a.at:
+            c, src = (round(a.at[0], 2), round(a.at[1], 2)), "--at"
         if c is None:
             print(f"SKIP {n}: no courtyard or pads"); continue
         print(f"{n}: centre {c} from {src}")
