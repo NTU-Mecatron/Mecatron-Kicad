@@ -1,0 +1,3 @@
+[submodule "ee-rules"]
+	path = ee-rules
+	url = https://github.com/NTU-Mecatron/Mecatron-EE-Rules.git

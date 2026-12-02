@@ -11,6 +11,13 @@ Follows the review rules in the SOP (branch → PR → review; no direct pushes 
 | `custom-components/` | source KiCad projects used to design custom parts (not shipped in the PCM zip) |
 | `docs/CATALOG.md` | **generated** list of everything above |
 
+## Getting the repo
+```
+git clone --recurse-submodules https://github.com/NTU-Mecatron/Mecatron-Kicad.git
+# already cloned?  git submodule update --init
+```
+`ee-rules/` is the private [Mecatron-EE-Rules](https://github.com/NTU-Mecatron/Mecatron-EE-Rules) repo; people outside the org cannot fetch it and can ignore it (the library works without it).
+
 ## Tooling
 - KiCad 10 (matches the newest files; `kicad-cli` is used by `scripts/validate_library.py`).
 - Python 3.11+ (stdlib only).

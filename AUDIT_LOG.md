@@ -89,3 +89,9 @@ Mecatron-PCB-Resources (user asked to delete):
 - `AGENTS.md`: added "Org rules" section (component selection, footprint-relevant PCB aesthetics, review-package requirement) and a warning that existing footprints are NOT audited against the PCB rules.
 - `docs/CONTRIBUTING.md`: footprint checklist items 6a/6b, PR step 9 now requires renders (no KiCad needed to review); `docs/README.md`: link to Mecatron-EE-Rules.
 - No footprint/symbol files changed. Open decision: audit existing 42 footprints against silkscreen/pin-1/`+` rules?
+
+## 2026-12-02 — Mecatron-EE-Rules added as submodule (user-requested)
+- `git submodule add https://github.com/NTU-Mecatron/Mecatron-EE-Rules.git ee-rules` on `docs/maintainer-docs`; pinned to rules `main` @ 5164938 (does NOT yet include rules PR #1 — bump the pin after it merges).
+- Verified `generateLib.py` output zip contains 0 files from `ee-rules/` (explicit include list). Local test build artifacts (`dist/`, `pcm/`, gitignored) deleted.
+- Caveats noted for maintainers: Mecatron-Kicad is PUBLIC, the rules repo is PRIVATE — outsiders cannot fetch the submodule (the library itself is unaffected) and the private repo's name becomes visible in `.gitmodules`; GitHub Actions workflows that use `submodules:` checkout would need a token. Path name `ee-rules/` was my choice (not specified).
+- AGENTS.md, docs/CONTRIBUTING.md, docs/README.md updated to describe it.
