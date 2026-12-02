@@ -131,3 +131,8 @@ Mecatron-PCB-Resources (user asked to delete):
 - NOT verified: launch from a live KiCad toolbar; plugin venv deps (`requirements.txt` handling unconfirmed); `kicad_ctx.py` board detection (guarded, falls back to dialog); PCM install; mixing a v2 plugin package into the existing v1 packages.json could affect KiCad 9 users of the library — therefore `generateLib.py`, `pcm/` and the release workflow were NOT changed and the plugin is not published.
 - Submodule pin `ee-rules` bumped 5164938 -> fa98bbc on this branch (needed for `mecatron.kicad_dru`; earlier pin lacked it).
 - Wizard-generated parts use standard KiCad land-pattern dimensions for 0603/0805/1206 and a generic header; they encode rules, not datasheet-verified geometry.
+
+## 2026-12-02 — Plugin installed locally for testing (user-requested)
+- Copied built plugin files to `C:\Users\Scott\Documents\KiCad\10.0\plugins\com.mecatron.ee-tools\` (plugin.json, launcher, mecatron_tools/, data/parts.csv, data/mecatron.kicad_dru, icons, requirements.txt). Target did not exist beforehand; KiCad was not running.
+- KiCad config NOT changed: `%APPDATA%\kicad\10.0\kicad_common.json` has `api.enable_server: false`; the user must enable the API (Preferences > Plugins) for IPC plugins to run.
+- Uninstall: delete that folder. Not committed (log entry only, on branch feat/ee-plugin).
