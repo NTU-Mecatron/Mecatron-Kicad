@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 > "its base commit on `main` + a `metadata.json` bump". Tags v1.0.3 never existed.
 
 ## [Unreleased]
+- Added (draft, not reviewed in a live KiCad): 5 Amass connector footprints with simple 3D models: `CONN_MR30PB-F_Vertical`, `CONN_MR30PW-M_Horizontal`, `CONN_MR30PW-F_Horizontal`, `CONN_MR60PB-M_Vertical`, `CONN_MR60PW-M_Horizontal`. Generator: `scripts/gen_mr_connectors.py`.
 - Docs: PCM install guide, contributing/release guides, generated component catalog, AGENTS.md/CLAUDE.md, `.claude/` skills, audit log.
 - Added `parts-db/` (frequently used parts, rule validator) and `scripts/` (library validator, catalog generator).
 - Added `plugin/`: Mecatron EE tools KiCad IPC plugin (parts DB, rule checks, review package, new-part wizard) — unpublished, not yet verified in a live KiCad.
