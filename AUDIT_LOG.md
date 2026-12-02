@@ -130,3 +130,8 @@ Mecatron-PCB-Resources (user asked to delete):
 - Rules check: reference hidden; connectors exempt from pin 1; no `+` mark (3 equal pins, none is positive) — to confirm with user. 3D model path form follows the library.
 - Verified: kicad-cli loads/renders all 47 footprints; library validator 0 errors (29 warnings, unchanged); 3D link check OK; STEP files re-import with bounding boxes as expected. NOT verified: 3D alignment in KiCad's 3D viewer, datasheet match beyond my reading of the drawings.
 - Not created: MR30PB-M (vertical male), MR60PB-F, MR60PW-F (no usable datasheet).
+
+## 2026-12-02 — Libraries added to KiCad global tables (user-requested)
+- Edited `%APPDATA%\kicad\10.0\fp-lib-table` (+ `mecatron-lib` -> repo `footprints/mecatron-lib.pretty`) and `sym-lib-table` (+ `mecatron-common1`, `mecatron-common2` -> repo `symbols/*.kicad_sym`). Backups next to each file: `*.bak-mecatron`. KiCad (kicad.exe) was running during the edit, so it needs a restart to see the change. No PCM-installed Mecatron package existed (`installed_packages.json`: 0 matches), so no nickname clash.
+- The URIs point at the working checkout `c:/Users/Scott/Desktop/mecatron/Mecatron-Kicad`: whichever branch is checked out is what KiCad shows (now `feat/mr-connectors`, with the 5 draft MR footprints).
+- NOT done: 3D path variable. Footprints reference `${KICAD9_3RD_PARTY}/3dmodels/mecatron-kicad-lib/...`; KiCad 10 uses `KICAD10_3RD_PARTY`, so 3D models will probably not show. Decision pending.
