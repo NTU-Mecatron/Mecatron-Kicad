@@ -516,7 +516,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "Connector*:*_1x??_*"
+		(property "ki_fp_filters" "Connector*:*_1x??_* mecatron-lib:CONN_MR*"
 			(at 0 0 0)
 			(effects
 				(font
@@ -573,7 +573,7 @@
 			(pin passive line
 				(at -5.08 2.54 0)
 				(length 3.81)
-				(name "Pin_1"
+				(name "U"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -591,7 +591,7 @@
 			(pin passive line
 				(at -5.08 0 0)
 				(length 3.81)
-				(name "Pin_2"
+				(name "V"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -609,7 +609,7 @@
 			(pin passive line
 				(at -5.08 -2.54 0)
 				(length 3.81)
-				(name "Pin_3"
+				(name "W"
 					(effects
 						(font
 							(size 1.27 1.27)
