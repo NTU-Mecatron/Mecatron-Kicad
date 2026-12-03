@@ -4,7 +4,7 @@
 	(generator_version "9.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at 0 -0.5 0)
+		(at -0.72 -0.5 0)
 		(unlocked yes)
 		(layer "F.SilkS")
 		(hide yes)
@@ -17,7 +17,7 @@
 		)
 	)
 	(property "Value" "CUS-IP5306 LiPo Charger"
-		(at 0 1 0)
+		(at -0.72 1 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
@@ -30,7 +30,7 @@
 		)
 	)
 	(property "Datasheet" ""
-		(at 0 0 0)
+		(at -0.72 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
@@ -43,7 +43,7 @@
 		)
 	)
 	(property "Description" ""
-		(at 0 0 0)
+		(at -0.72 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
@@ -56,8 +56,8 @@
 		)
 	)
 	(fp_line
-		(start -12.5 -8)
-		(end -12.5 -5)
+		(start -13.22 -8)
+		(end -13.22 -5)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -66,8 +66,8 @@
 		(uuid "a708f0bf-1adf-41b3-87ad-3f0533c9816c")
 	)
 	(fp_line
-		(start -12.5 -8)
-		(end -9.5 -8)
+		(start -13.22 -8)
+		(end -10.22 -8)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -76,8 +76,8 @@
 		(uuid "69be55ad-c9da-4c01-848f-7f838263a216")
 	)
 	(fp_line
-		(start -12.5 8)
-		(end -12.5 5)
+		(start -13.22 8)
+		(end -13.22 5)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -86,8 +86,8 @@
 		(uuid "cc02c834-d06f-4c88-a229-ce9460b2d38b")
 	)
 	(fp_line
-		(start -12.5 8)
-		(end -9.5 8)
+		(start -13.22 8)
+		(end -10.22 8)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -96,8 +96,8 @@
 		(uuid "9e8c0c01-d517-4698-aa3b-cda07debabc4")
 	)
 	(fp_line
-		(start 12.5 -8)
-		(end 9.5 -8)
+		(start 11.78 -8)
+		(end 8.78 -8)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -106,8 +106,8 @@
 		(uuid "5fc8f428-542a-4a3e-9bc7-6166af3f45da")
 	)
 	(fp_line
-		(start 12.5 -8)
-		(end 12.5 -5)
+		(start 11.78 -8)
+		(end 11.78 -5)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -116,8 +116,8 @@
 		(uuid "c8ec82b3-dc5a-4aed-b2a2-c19a4dad6b74")
 	)
 	(fp_line
-		(start 12.5 8)
-		(end 9.5 8)
+		(start 11.78 8)
+		(end 8.78 8)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -126,8 +126,8 @@
 		(uuid "c2ede4e6-ae37-46ca-8a7b-3096bc2187e1")
 	)
 	(fp_line
-		(start 12.5 8)
-		(end 12.5 5)
+		(start 11.78 8)
+		(end 11.78 5)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -135,19 +135,8 @@
 		(layer "F.SilkS")
 		(uuid "96a34573-7840-49a1-9a71-05b562a8c3e7")
 	)
-	(fp_rect
-		(start -12.5 -8)
-		(end 12.5 8)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.CrtYd")
-		(uuid "6f0af7ca-1b26-47a8-8c28-0eb43839fcf7")
-	)
 	(fp_text user "VIN\nGND\nGND\nBATT\nGND\nVOUT"
-		(at -8.5 0 0)
+		(at -9.22 0 0)
 		(unlocked yes)
 		(layer "F.SilkS" knockout)
 		(uuid "f4ec64e5-567f-4d2e-991e-90108fadd687")
@@ -160,7 +149,7 @@
 		)
 	)
 	(pad "1" thru_hole rect
-		(at -10.75 -6.35 180)
+		(at -11.47 -6.35 180)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -168,7 +157,7 @@
 		(uuid "3bbac91f-dce3-4fc0-a583-67eaa10a648c")
 	)
 	(pad "2" thru_hole circle
-		(at -10.75 -3.81 180)
+		(at -11.47 -3.81 180)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -176,7 +165,7 @@
 		(uuid "ead346cc-4225-4614-8b8b-0c33f36fb9a4")
 	)
 	(pad "3" thru_hole circle
-		(at -10.75 -1.270001 180)
+		(at -11.47 -1.270001 180)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -184,7 +173,7 @@
 		(uuid "942146b1-f238-435f-a7ac-91f723910c80")
 	)
 	(pad "4" thru_hole circle
-		(at -10.75 1.27 180)
+		(at -11.47 1.27 180)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -192,7 +181,7 @@
 		(uuid "7516cb0f-0bd5-4cc4-a672-5f0c6055c1c5")
 	)
 	(pad "5" thru_hole circle
-		(at -10.75 3.81 180)
+		(at -11.47 3.81 180)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -200,7 +189,7 @@
 		(uuid "e6775738-aad2-42ec-8bea-5f9205339ff8")
 	)
 	(pad "6" thru_hole circle
-		(at -10.75 6.35 180)
+		(at -11.47 6.35 180)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -208,7 +197,7 @@
 		(uuid "01278469-e5b4-4fd7-8fdb-be2026375c59")
 	)
 	(pad "7" thru_hole rect
-		(at 13.6 -3.8 180)
+		(at 12.88 -3.8 180)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -1328,9 +1317,11 @@
 			(checksum "529249015AB2267A1C029E2DA6C81B28")
 		)
 	)
+	(fp_circle (center -13.32 -6.35) (end -12.92 -6.35) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "e5605e70-3ba7-463d-bf34-b1fc6827e51c"))
+	(fp_rect (start -13.97 -8) (end 13.98 8) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "29259440-a65a-4efa-9d57-ffc6942eb6ff"))
 	(model "${KICAD9_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Vertical.step"
 		(offset
-			(xyz -10.75 6.25 0)
+			(xyz -11.47 6.25 0)
 		)
 		(scale
 			(xyz 1 1 1)
@@ -1341,7 +1332,7 @@
 	)
 	(model "kicad-embed://IP5306-LiPoCharger.step"
 		(offset
-			(xyz 0 0 8)
+			(xyz -0.72 0 8)
 		)
 		(scale
 			(xyz 1 1 1)

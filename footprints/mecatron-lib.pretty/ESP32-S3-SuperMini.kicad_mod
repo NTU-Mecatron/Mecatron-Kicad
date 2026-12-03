@@ -2270,6 +2270,7 @@
 			(checksum "5AB33387E33B5A3E1CFDA521B1E34C36")
 		)
 	)
+	(fp_circle (center -7.62 -11.324) (end -7.22 -11.324) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "519e5bfd-a7de-4cba-b0b0-b89a39cbcd67"))
 	(model "${KICAD9_3RD_PARTY}/3dmodels/mecatron-kicad-lib/ESP32.3dshapes/ESP32-S3-SuperMini.step"
 		(offset
 			(xyz 0 -0.65 11)
