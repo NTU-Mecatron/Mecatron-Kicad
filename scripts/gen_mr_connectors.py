@@ -22,8 +22,9 @@ FP_VERSION = "20260206"
 PARTS = {
     "MR30PB-F_Vertical": dict(
         src="MR30PB-F spec 2025V0 (china-amass.net/uploads/125.MR30PB-FB-SPEC-2025V0.pdf)",
-        gender="F", pitch=3.5, hole=1.80, body=(12.30, 5.30, 12.40), body_y=(-2.65, 2.65), color=(0.95, 0.75, 0.1),
-        extra=[], label_y=3.4, descr="Amass MR30PB-F 3-pin female, vertical, PCB"),
+        gender="F", key=True, pitch=3.5, hole=1.80, body=(12.30, 5.30, 12.40), body_y=(-2.65, 2.65), color=(0.95, 0.75, 0.1),
+        extra=[], label_y=3.4, descr="Amass MR30PB-F 3-pin female, vertical, PCB",
+        note="U = Amass pin 1: the holes are symmetric, so turn the housing until its moulded 1 and the waist are at U. "),
     "MR60PB-M_Vertical": dict(
         src="MR60PB-M spec 2026V0E (china-amass.net/uploads/MR60PB-M-SPEC1.pdf)",
         gender="M", pitch=5.5, hole=3.20, body=(20.20, 9.80, 16.90), body_y=(-4.90, 4.90), color=(0.95, 0.75, 0.1),
@@ -35,9 +36,10 @@ PARTS = {
         descr="Amass MR30PW-M30 3-pin male, horizontal (right angle), PCB"),
     "MR30PW-F_Horizontal": dict(
         src="MR30PW-F30 spec 2025V0 (china-amass.net/uploads/29.MR30PW-F30-SPEC-2025V0.pdf)",
-        gender="F", pitch=3.5, hole=1.80, body=(15.30, 14.90, 7.90), body_y=(-17.90, -3.0), color=(0.95, 0.75, 0.1),
+        gender="F", flip=True, pitch=3.5, hole=1.80, body=(15.30, 14.90, 7.90), body_y=(-17.90, -3.0), color=(0.95, 0.75, 0.1),
         extra=[("round", 3.5 - 6.5, -5.0, 1.10), ("round", 3.5 + 6.5, -5.0, 1.10)], label_y=-4.5,
-        descr="Amass MR30PW-F30 3-pin female, horizontal (right angle), PCB"),
+        descr="Amass MR30PW-F30 3-pin female, horizontal (right angle), PCB",
+        note="U = Amass pin 1 = right pin with the mouth up, so U mates U on MR30PW-M. "),
     "MR60PW-M_Horizontal": dict(
         src="MR60PW-M spec 2025V0 (china-amass.net/uploads/131.MR60PW-M-SPEC-2025V0.pdf)",
         gender="M", pitch=5.5, hole=2.90, body=(19.20, 19.50, 11.95), body_y=(3.0, 22.5), color=(0.15, 0.15, 0.15),
@@ -108,7 +110,7 @@ def footprint(n, p):
     x0, x1 = X(pitch - bx / 2), X(pitch + bx / 2)
     y0, y1 = Y(p["body_y"][0]), Y(p["body_y"][1])
     top, bot, mid = Y(cy0), Y(cy1), X(pitch)
-    descr = p["descr"] + ". Source: " + p["src"] + ". Anchor = courtyard centre."
+    descr = p["descr"] + ". Source: " + p["src"] + ". " + p.get("note", "") + "Anchor = courtyard centre."
     out = [
         f'(footprint {q("CONN_" + n)}',
         f"\t(version {FP_VERSION})",
@@ -121,17 +123,23 @@ def footprint(n, p):
         f'\t(property "Value" {q("CONN_" + n)}\n\t\t(at {mid:g} {bot + 2:g} 0)\n\t\t(layer "F.Fab")\n\t\t(uuid "{U()}")\n\t\t(effects (font (size 1 1) (thickness 0.15)))\n\t)',
         "\t(attr through_hole)",
     ]
+    names = "wvu" if p.get("flip") else "uvw"   # flip: pin 1 is the right-hand pin (mouth up), from the housing key
     for i in range(3):
-        shape = "rect" if i == 0 else "circle"
-        out.append(f'\t(pad "{"uvw"[i]}" thru_hole {shape} (at {X(i * pitch):g} {Y(0):g}) (size {pad:g} {pad:g}) (drill {dr:g}) (layers "*.Cu" "*.Mask") (uuid "{U()}"))')
+        shape = "rect" if names[i] == "u" else "circle"
+        out.append(f'\t(pad "{names[i]}" thru_hole {shape} (at {X(i * pitch):g} {Y(0):g}) (size {pad:g} {pad:g}) (drill {dr:g}) (layers "*.Cu" "*.Mask") (uuid "{U()}"))')
     for e in p["extra"]:
         dw, dl, pw, pl = extra_size(e)
         if e[0] == "round":
             out.append(f'\t(pad "" thru_hole circle (at {X(e[1]):g} {Y(e[2]):g}) (size {pw:g} {pl:g}) (drill {dw:g}) (layers "*.Cu" "*.Mask") (uuid "{U()}"))')
         else:
             out.append(f'\t(pad "" thru_hole oval (at {X(e[1]):g} {Y(e[2]):g}) (size {pw:g} {pl:g}) (drill oval {dw:g} {dl:g}) (layers "*.Cu" "*.Mask") (uuid "{U()}"))')
-    for i, letter in enumerate("UVW"):   # 3 equal pins: U V W silkscreen marks (org rule 04-5)
+    for i, letter in enumerate(names.upper()):   # 3 equal pins: U V W silkscreen marks (org rule 04-5)
         out.append(f'\t(fp_text user "{letter}" (at {X(i * pitch):g} {Y(p["label_y"]):g}) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))) (uuid "{U()}"))')
+    if p.get("key"):   # pin-1 dot, waist marks between pins 1 and 2, assembly note
+        out.append(f'\t(fp_circle (center {x0 - 0.95:g} 0) (end {x0 - 0.55:g} 0) (stroke (width 0) (type solid)) (fill yes) (layer "F.SilkS") (uuid "{U()}"))')
+        for a, b in ((y0, y0 + 0.9), (y1, y1 - 0.9)):
+            out.append(f'\t(fp_line (start {X(pitch / 2):g} {a:g}) (end {X(pitch / 2):g} {b:g}) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "{U()}"))')
+        out.append(f'\t(fp_text user "Housing 1 and waist at U" (at 0 {y0 - 1.55:g}) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))) (uuid "{U()}"))')
     for layer, w in (("F.SilkS", 0.12), ("F.Fab", 0.1)):
         out.append(f'\t(fp_rect (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) (stroke (width {w}) (type default)) (fill no) (layer "{layer}") (uuid "{U()}"))')
     out.append(f'\t(fp_rect (start {X(cx0) - MARGIN:g} {Y(cy0) - MARGIN:g}) (end {X(cx1) + MARGIN:g} {Y(cy1) + MARGIN:g}) (stroke (width 0.05) (type default)) (fill no) (layer "F.CrtYd") (uuid "{U()}"))')
