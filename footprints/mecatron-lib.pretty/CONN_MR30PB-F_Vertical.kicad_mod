@@ -3,7 +3,7 @@
 	(generator "mecatron-gen")
 	(generator_version "0.1")
 	(layer "F.Cu")
-	(descr "Amass MR30PB-F 3-pin female, vertical, PCB. Source: MR30PB-F spec 2025V0 (china-amass.net/uploads/125.MR30PB-FB-SPEC-2025V0.pdf). Anchor = courtyard centre.")
+	(descr "Amass MR30PB-F 3-pin female, vertical, PCB. Source: MR30PB-F spec 2025V0 (china-amass.net/uploads/125.MR30PB-FB-SPEC-2025V0.pdf). U = Amass pin 1: the holes are symmetric, so turn the housing until its moulded 1 and the waist are at U. Anchor = courtyard centre.")
 	(tags "Connector power Amass MR")
 	(property "Reference" "REF**"
 		(at 0 -4.65 0)
@@ -28,6 +28,10 @@
 	(fp_rect (start -6.15 -2.65) (end 6.15 2.65) (stroke (width 0.12) (type default)) (fill no) (layer "F.SilkS") (uuid "a2addf0a-5f51-4c10-9c71-1470df5579b0"))
 	(fp_rect (start -6.15 -2.65) (end 6.15 2.65) (stroke (width 0.1) (type default)) (fill no) (layer "F.Fab") (uuid "0025cb6f-f53c-413b-82a8-4bddcd41b035"))
 	(fp_rect (start -6.4 -2.9) (end 6.4 2.9) (stroke (width 0.05) (type default)) (fill no) (layer "F.CrtYd") (uuid "d4a79f99-1a9d-4dd7-b7fc-7608b04a8beb"))
+	(fp_circle (center -7.1 0) (end -6.7 0) (stroke (width 0) (type solid)) (fill yes) (layer "F.SilkS") (uuid "5d0c1e52-6a51-4c0e-9a53-3f1b7c2e0a01"))
+	(fp_line (start -1.75 -2.65) (end -1.75 -1.75) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5d0c1e52-6a51-4c0e-9a53-3f1b7c2e0a02"))
+	(fp_line (start -1.75 2.65) (end -1.75 1.75) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5d0c1e52-6a51-4c0e-9a53-3f1b7c2e0a03"))
+	(fp_text user "Housing 1 and waist at U" (at 0 -4.2) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))) (uuid "5d0c1e52-6a51-4c0e-9a53-3f1b7c2e0a04"))
 	(model "${KICAD9_3RD_PARTY}/3dmodels/mecatron-kicad-lib/Conn.3dshapes/Conn_MR30PB-F_Vert.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
